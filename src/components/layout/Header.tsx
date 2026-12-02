@@ -51,6 +51,7 @@ import { VerifyTokenDialog } from '@/components/VerifyTokenDialog';
 import { usePopupQueue } from '@/contexts/PopupQueueContext';
 import { SearchSuggestions } from '@/components/SearchSuggestions';
 import { PremiumBadge } from '@/components/TokenCrownBadge';
+import { WinterToggle } from './WinterToggle';
 
 export function Header() {
   const { user, isUploader, isAdmin, signOut } = useAuth();
@@ -435,7 +436,7 @@ export function Header() {
               <Search className="h-4 w-4" />
             </Button>
           )}
-          
+          <WinterToggle />
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

@@ -1229,3 +1229,74 @@ html.perf-low .dl5-art { filter: none; }
 .download-notice-tip { display: flex; align-items: flex-start; gap: .5rem; border-radius: 8px; border: 1px solid hsl(var(--border)); background: hsl(var(--muted) / .45); padding: .6rem .7rem; font-size: .75rem; line-height: 1.45; color: hsl(var(--muted-foreground)); }
 .download-notice-tip svg { flex: none; width: .9rem; height: .9rem; margin-top: .1rem; color: hsl(var(--primary)); }
 .download-notice-actions { display: flex; flex-direction: column; gap: .35rem; padding: .25rem 1.25rem 1.1rem; border-top: 1px solid hsl(var(--border)); padding-top: .85rem; }
+
+/* ===== Limited-time winter theme (toggled by .winter-mode on <html>) ===== */
+.winter-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.25rem; height: 2.25rem; border-radius: 9999px;
+  background: transparent; color: hsl(0 0% 100%); border: 1px solid transparent;
+  transition: transform .4s cubic-bezier(.2,.8,.2,1), background-color .3s, border-color .3s;
+}
+.winter-toggle:hover { background: hsl(0 0% 100% / .08); transform: rotate(45deg); }
+.winter-toggle.is-on { border-color: hsl(200 90% 80% / .5); color: hsl(195 100% 92%); filter: drop-shadow(0 0 6px hsl(195 100% 75% / .7)); }
+@media (max-width: 639px) { .winter-toggle { width: 1.75rem; height: 1.75rem; } }
+
+html.winter-mode {
+  --primary: 195 95% 72%;
+  --ring: 195 95% 72%;
+  --accent: 205 60% 22%;
+  --background: 215 35% 7%;
+  --card: 215 30% 10%;
+  --popover: 215 30% 10%;
+  --muted: 215 25% 14%;
+  --border: 210 30% 20%;
+}
+html.winter-mode body {
+  background-image:
+    radial-gradient(1200px 500px at 50% -200px, hsl(200 80% 60% / .12), transparent 70%);
+}
+/* Snow caps on buttons */
+html.winter-mode button:not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not(.winter-toggle):not([data-radix-collection-item]),
+html.winter-mode a.inline-flex[class*="rounded"] { position: relative; overflow: visible; }
+html.winter-mode button.inline-flex:not([role="switch"]):not([role="checkbox"]):not(.winter-toggle)::before,
+html.winter-mode a.inline-flex[class*="h-10"]::before,
+html.winter-mode a.inline-flex[class*="h-11"]::before {
+  content: ""; position: absolute; left: 4px; right: 4px; top: -5px; height: 10px; pointer-events: none; z-index: 2;
+  background:
+    radial-gradient(circle at 6% 30%, #fff 4px, transparent 4.5px),
+    radial-gradient(circle at 18% 40%, #fff 5px, transparent 5.5px),
+    radial-gradient(circle at 32% 25%, #fff 4px, transparent 4.5px),
+    radial-gradient(circle at 47% 45%, #fff 5px, transparent 5.5px),
+    radial-gradient(circle at 62% 30%, #fff 4px, transparent 4.5px),
+    radial-gradient(circle at 76% 42%, #fff 5px, transparent 5.5px),
+    radial-gradient(circle at 92% 28%, #fff 4px, transparent 4.5px),
+    linear-gradient(#fff, #fff) center 3px / 100% 5px no-repeat;
+  border-radius: 6px 6px 2px 2px;
+  filter: drop-shadow(0 1px 1px hsl(200 40% 60% / .5));
+}
+html.winter-mode button.inline-flex[class*="h-7"]::before,
+html.winter-mode button.inline-flex[class*="w-8"]::before,
+html.winter-mode button.inline-flex[class*="w-9"]::before,
+html.winter-mode button.inline-flex[class*="w-7"]::before,
+html.winter-mode .account-trigger-v9::before { display: none; }
+
+/* Freezing anime cards on hover */
+html.winter-mode .poster-card-art { position: relative; isolation: isolate; }
+html.winter-mode .poster-card-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; border-radius: inherit;
+  background:
+    radial-gradient(circle at 0 0, hsl(195 100% 95% / .85), transparent 38%),
+    radial-gradient(circle at 100% 100%, hsl(195 100% 95% / .7), transparent 35%),
+    linear-gradient(135deg, hsl(200 100% 90% / .35), hsl(210 80% 70% / .1) 50%, hsl(195 100% 92% / .4));
+  box-shadow: inset 0 0 0 1px hsl(195 100% 90% / .6), inset 0 0 24px hsl(195 100% 85% / .55);
+  opacity: 0; clip-path: circle(0% at 0 0);
+  transition: opacity .7s cubic-bezier(.22,.9,.3,1), clip-path 1.1s cubic-bezier(.22,.9,.3,1);
+}
+html.winter-mode .poster-card-img { transition: filter .9s cubic-bezier(.22,.9,.3,1), transform .9s cubic-bezier(.22,.9,.3,1); }
+@media (hover: hover) {
+  html.winter-mode .poster-card:hover .poster-card-art::after { opacity: 1; clip-path: circle(150% at 0 0); }
+  html.winter-mode .poster-card:hover .poster-card-img { filter: saturate(.55) brightness(1.08) hue-rotate(-10deg) contrast(1.05); transform: scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.winter-mode .poster-card-art::after, html.winter-mode .poster-card-img, .winter-toggle { transition: none; }
+}

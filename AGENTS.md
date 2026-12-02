@@ -53,3 +53,4 @@
 - Embed players: shared EmbedChrome UI + useEmbedHotkeys; playback/access per player.
 - Schedule sch2 UI is presentation-only over existing timezone/rollover math.
 - Notices share an archive to avoid drift.
+- Winter theme is a CSS class (html.winter-mode) of token overrides in flat-design.css, gated by isWinterThemeAvailable in src/lib/winterTheme.ts so it can be removed in one place.
