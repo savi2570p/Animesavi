@@ -37,6 +37,7 @@ import { IdleMount } from "@/components/common/IdleMount";
 
 
 // Critical pages loaded eagerly for instant navigation
+import { WinterSnowfallHost } from "@/components/layout/WinterSnowfall";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 
@@ -213,6 +214,7 @@ const App = () => (
       <MiniPlayerProvider>
         <TooltipProvider>
           <Toaster />
+          <WinterSnowfallHost />
           <Sonner />
           <BrowserRouter>
             <PopupQueueProvider>

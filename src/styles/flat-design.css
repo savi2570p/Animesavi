@@ -1318,18 +1318,7 @@ html.winter-mode .catalogue-channel-tile::before {
   content: ""; position: absolute; left: -4px; right: -4px; top: -10px; height: 18px; z-index: 3; pointer-events: none;
   background: var(--winter-snow-cap) center top / 100% 100% no-repeat; filter: drop-shadow(0 1px 2px hsl(205 60% 40% / .4));
 }
-/* Snowfall */
-html.winter-mode body::after {
-  content: ""; position: fixed; inset: -100px 0 0; pointer-events: none; z-index: 60;
-  background-image:
-    radial-gradient(2px 2px at 20px 30px, #fff, transparent), radial-gradient(3px 3px at 90px 120px, #fff, transparent),
-    radial-gradient(2px 2px at 160px 60px, #fff, transparent), radial-gradient(1.5px 1.5px at 60px 170px, #fff, transparent),
-    radial-gradient(2.5px 2.5px at 130px 190px, #fff, transparent);
-  background-size: 200px 200px; opacity: .55; animation: winterSnow 14s linear infinite;
-}
-@keyframes winterSnow { from { background-position: 0 0; } to { background-position: 60px 400px; } }
-@media (prefers-reduced-motion: reduce) { html.winter-mode body::after { animation: none; } }
-html.perf-low.winter-mode body::after { animation: none; opacity: .3; }
+.winter-snowfall { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
 
 /* Preferences page (reference layout): plain section titles, two-column toggle grid */
 .settings-v6 .account-v4-section { background: transparent; border: 0; border-bottom: 1px solid hsl(var(--border)); border-radius: 0; box-shadow: none; padding: 1.5rem 0; }
