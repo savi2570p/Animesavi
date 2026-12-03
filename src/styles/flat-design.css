@@ -1330,3 +1330,16 @@ html.winter-mode body::after {
 @keyframes winterSnow { from { background-position: 0 0; } to { background-position: 60px 400px; } }
 @media (prefers-reduced-motion: reduce) { html.winter-mode body::after { animation: none; } }
 html.perf-low.winter-mode body::after { animation: none; opacity: .3; }
+
+/* Preferences page (reference layout): plain section titles, two-column toggle grid */
+.settings-v6 .account-v4-section { background: transparent; border: 0; border-bottom: 1px solid hsl(var(--border)); border-radius: 0; box-shadow: none; padding: 1.5rem 0; }
+.settings-v6 .account-v4-section > div:first-child { padding-inline: 0; }
+.settings-v6 .account-v4-section > div:not(:first-child) { padding-inline: 0; }
+.settings-v6 .account-v4-section [class*="bg-primary/10"][class*="h-8"] { display: none; }
+.settings-v6 .account-v4-section h3 { font-size: 1.125rem; font-weight: 600; }
+.settings-v6-grid { display: grid; gap: 1.5rem 2.5rem; }
+@media (min-width: 768px) { .settings-v6-grid { grid-template-columns: 1fr 1fr; } }
+.settings-v6-item { display: flex; flex-direction: column; }
+.settings-v6-pill { margin-top: .75rem; display: flex; align-items: center; gap: .75rem; padding: .55rem .75rem; border-radius: .5rem; background: hsl(var(--card)); cursor: pointer; }
+.account-v5 .account-v4-sections .account-v4-section { background: transparent; border: 0; border-bottom: 1px solid hsl(var(--border)); border-radius: 0; box-shadow: none; }
+.account-v5 .account-v4-sections .account-v4-section > div { padding-inline: 0; }

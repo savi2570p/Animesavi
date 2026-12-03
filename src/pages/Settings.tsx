@@ -49,6 +49,19 @@ import { PREFERENCES_EVENT } from '@/lib/playbackPreferences';
 import { markHistoryReset } from '@/lib/watchHistoryReset';
 import { useQueryClient } from '@tanstack/react-query';
 
+function SettingToggle({ id, title, description, label, checked, onChange }: { id: string; title: string; description: string; label: string; checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <div className="settings-v6-item">
+      <p className="text-sm font-medium">{title}</p>
+      {description && <p className="text-xs text-muted-foreground mt-1">{description}</p>}
+      <label htmlFor={id} className="settings-v6-pill">
+        <Switch id={id} checked={checked} onCheckedChange={onChange} />
+        <span className="text-xs font-medium">{label}</span>
+      </label>
+    </div>
+  );
+}
+
 export default function Settings() {
   const queryClient = useQueryClient();
   const { user, signOut, isAdmin, isUploader } = useAuth();
@@ -219,14 +232,11 @@ export default function Settings() {
   ];
 
   return (
-    <div className="account-v4 settings-v5 min-h-screen">
-      <header className="account-v4-header border-b border-border">
-        <div className="container max-w-5xl py-8 md:py-12 flex flex-wrap items-center gap-4">
-          <div className="account-v4-icon h-14 w-14 rounded-lg flex items-center justify-center"><SettingsIcon className="h-6 w-6 text-primary" /></div>
-          <div className="flex-1 min-w-0"><p className="text-xs text-muted-foreground mb-2">My account</p><h1 className="text-3xl md:text-4xl font-bold">Settings</h1></div>
-          <Button variant="glass" onClick={() => navigate('/profile')}><UserIcon />My Profile</Button>
-        </div>
-      </header>
+    <div className="account-v4 settings-v5 settings-v6 min-h-screen">
+      <div className="container max-w-5xl pt-8 md:pt-12 flex flex-wrap items-end justify-between gap-4">
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Preferences</h1>
+        <Button variant="glass" size="sm" onClick={() => navigate('/profile')}><UserIcon />My Profile</Button>
+      </div>
       <div className="container py-6 md:py-8 max-w-5xl">
         <div className="account-v4-sections">
 
@@ -271,29 +281,11 @@ export default function Settings() {
               </CardTitle>
               <CardDescription>Video player preferences</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-muted/30 border border-border/40">
-                <div className="space-y-0.5">
-                  <Label htmlFor="autoplay" className="text-sm font-medium">
-                    Autoplay Next Episode
-                  </Label>
-                  <p className="text-xs text-muted-foreground">
-                    Auto-advance when an episode ends
-                  </p>
-                </div>
-                <Switch id="autoplay" checked={autoplay} onCheckedChange={setAutoplay} />
+            <CardContent className="space-y-6">
+              <div className="settings-v6-grid">
+                <SettingToggle id="autoplay" title="Auto next episode" description="Automatically play the next episode when the current one finishes." label="Auto next episode" checked={autoplay} onChange={setAutoplay} />
+                <SettingToggle id="subs" title="Subtitles on by default" description="Automatically turn on captions for every video." label="Subtitles on" checked={subsDefault} onChange={setSubsDefault} />
               </div>
-
-              <div className="flex items-center justify-between p-3 rounded-xl bg-muted/30 border border-border/40">
-                <div className="space-y-0.5">
-                  <Label htmlFor="subs" className="text-sm font-medium flex items-center gap-2">
-                    <Subtitles className="h-3.5 w-3.5 text-primary" /> Subtitles on by default
-                  </Label>
-                  <p className="text-xs text-muted-foreground">Auto-enable captions on every video</p>
-                </div>
-                <Switch id="subs" checked={subsDefault} onCheckedChange={setSubsDefault} />
-              </div>
-
               <div className="grid sm:grid-cols-2 gap-3">
                 <div className="p-3 rounded-xl bg-muted/30 border border-border/40 space-y-2">
                   <Label className="text-xs uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
@@ -363,28 +355,11 @@ export default function Settings() {
               </CardTitle>
               <CardDescription>Bandwidth, motion and cache controls</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-muted/30 border border-border/40">
-                <div className="space-y-0.5">
-                  <Label htmlFor="data-saver" className="text-sm font-medium flex items-center gap-2">
-                    <Zap className="h-3.5 w-3.5 text-primary" /> Data Saver
-                  </Label>
-                  <p className="text-xs text-muted-foreground">1080p playback when available</p>
-                </div>
-                <Switch id="data-saver" checked={dataSaver} onCheckedChange={setDataSaver} />
-              </div>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-muted/30 border border-border/40">
-                <div className="space-y-0.5">
-                  <Label className="text-sm font-medium">Reduce Motion</Label>
-                  <p className="text-xs text-muted-foreground">Minimize animations across the app</p>
-                </div>
-                <Switch checked={reducedMotion} onCheckedChange={setReducedMotion} />
-              </div>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-muted/30 border border-border/40">
-                <div className="space-y-0.5">
-                  <Label htmlFor="mature-filter" className="text-sm font-medium">Mature Content Filter</Label>
-                </div>
-                <Switch id="mature-filter" checked={matureFilter} onCheckedChange={setMatureFilter} />
+            <CardContent className="space-y-6">
+              <div className="settings-v6-grid">
+                <SettingToggle id="data-saver" title="Data Saver" description="Play videos at 1080p to use less data." label="Data Saver" checked={dataSaver} onChange={setDataSaver} />
+                <SettingToggle id="reduced-motion" title="Reduce Motion" description="Minimise animations across the app. Applies to this device only." label="Reduce motion" checked={reducedMotion} onChange={setReducedMotion} />
+                <SettingToggle id="mature-filter" title="Mature Content Filter" description="" label="Mature filter" checked={matureFilter} onChange={setMatureFilter} />
               </div>
               <Button
                 variant="outline"

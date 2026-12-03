@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { toast } from 'sonner';
-import { User, Mail, Lock, Palette, Camera, Upload, Link as LinkIcon, Crown, ShieldAlert } from 'lucide-react';
+import { User, Mail, Lock, Palette, Camera, Upload, Link as LinkIcon, Crown, ShieldAlert, Pencil, Calendar, LogOut, BadgeCheck } from 'lucide-react';
 import { hasValidTokenAccess } from '@/components/AccessBanner';
 import { PremiumBadge } from '@/components/TokenCrownBadge';
 import { z } from 'zod';
@@ -39,7 +39,7 @@ const MAX_PROFILE_PHOTO_SIZE_MB = 20;
 const MAX_PROFILE_PHOTO_SIZE_BYTES = MAX_PROFILE_PHOTO_SIZE_MB * 1024 * 1024;
 
 export default function Profile() {
-  const { user } = useAuth();
+  const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement>(null);
   
@@ -290,119 +290,54 @@ export default function Profile() {
     : '—';
 
   return (
-    <div className="account-v4 min-h-screen pb-16">
-      <header className="account-v4-header border-b border-border">
-        <div className="container max-w-5xl py-8 md:py-12 flex flex-wrap items-center gap-5">
+    <div className="account-v4 account-v5 min-h-screen pb-16">
+      <div className="container max-w-5xl py-8 md:py-12">
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-8">Account</h1>
+        <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/heic,image/*" onChange={handleFileSelect} className="hidden" />
+        <section className="account-v5-identity rounded-xl border border-border bg-card p-5 md:p-6 flex flex-wrap items-center gap-5">
           <div className="relative shrink-0">
-            <Avatar className="h-20 w-20 md:h-28 md:w-28 ring-2 ring-border ring-offset-4 ring-offset-background">
+            <Avatar className="h-20 w-20 md:h-24 md:w-24">
               <AvatarImage src={avatarUrl} alt="Profile photo" className="object-cover" />
               <AvatarFallback className="bg-primary text-primary-foreground text-3xl font-bold">{initial}</AvatarFallback>
             </Avatar>
             {isPremium && <PremiumBadge variant="avatar" />}
-            <Button variant="glass" size="icon" onClick={() => fileInputRef.current?.click()} disabled={isUploadingAvatar} title="Change photo" aria-label="Change photo" className="absolute -bottom-2 -right-2 h-8 w-8 rounded-lg"><Camera /></Button>
+            <button type="button" onClick={() => fileInputRef.current?.click()} disabled={isUploadingAvatar} title="Change photo" aria-label="Change photo"
+              className="absolute bottom-0 right-0 h-7 w-7 grid place-items-center rounded-full bg-primary text-primary-foreground ring-2 ring-card"><Pencil className="h-3.5 w-3.5" /></button>
           </div>
-          <div className="flex-1 min-w-0 space-y-2">
-            <p className="text-xs text-muted-foreground">My account · Member since {memberSince}</p>
-            <h1 className="text-2xl md:text-4xl font-bold break-words">{username || user.email?.split('@')[0] || 'My Profile'}</h1>
-            <p className="text-sm text-muted-foreground break-all">{email}</p>
-            {isPremium && <PremiumBadge variant="label" />}
+          <div className="flex-1 min-w-0 space-y-1">
+            <p className="text-xs text-muted-foreground">Synced To Cloud</p>
+            <h2 className="text-xl md:text-2xl font-semibold flex items-center gap-1.5 break-words">
+              {username || user.email?.split('@')[0] || 'My Profile'}
+              {isPremium && <BadgeCheck className="h-5 w-5 text-primary shrink-0" />}
+            </h2>
+            <p className="text-xs text-muted-foreground flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" />Joined {memberSince}</p>
+            <p className="text-[11px] text-muted-foreground flex items-center gap-1.5"><Upload className="h-3 w-3" />{isUploadingAvatar ? 'Uploading…' : `Max upload size ${MAX_PROFILE_PHOTO_SIZE_MB}MB (JPEG, PNG, GIF, WEBP, HEIC)`}</p>
+          </div>
+          <Button variant="destructive" size="sm" onClick={async () => { await signOut(); navigate('/'); }}><LogOut />Sign Out</Button>
+        </section>
+
+        <nav aria-label="Account shortcuts" className="flex flex-wrap gap-2 py-6">
+          <Button variant="glass" size="sm" onClick={() => navigate('/settings')}><Palette />Settings</Button>
+          <Button variant="glass" size="sm" onClick={() => navigate('/stats')}><User />Watch Stats</Button>
+          <Button variant="glass" size="sm" onClick={() => navigate('/watchlist')}><Crown />Watch List</Button>
+        </nav>
+
+        <div className="grid md:grid-cols-2 gap-x-6 gap-y-5">
+          <div className="space-y-1.5">
+            <Label htmlFor="username" className="text-sm">Display Name</Label>
+            <p className="text-xs text-muted-foreground">How others see your name. Letters, numbers, _ and - only.</p>
+            <Input id="username" value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Enter your display name" className="h-11 bg-card" />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="avatar" className="text-sm flex items-center gap-1.5"><LinkIcon className="h-3 w-3" />Profile picture URL</Label>
+            <p className="text-xs text-muted-foreground">Or tap the pencil on your photo to upload one.</p>
+            <Input id="avatar" value={avatarUrl} onChange={(e) => setAvatarUrl(e.target.value)} placeholder="https://example.com/avatar.jpg" className="h-11 bg-card" />
           </div>
         </div>
-      </header>
-      <div className="container max-w-5xl py-6 md:py-8">
-        <nav aria-label="Account shortcuts" className="flex flex-wrap gap-2 pb-6 border-b border-border">
-          <Button variant="glass" onClick={() => navigate('/settings')}><Palette />Settings</Button>
-          <Button variant="glass" onClick={() => navigate('/stats')}><User />Watch Stats</Button>
-          <Button variant="glass" onClick={() => navigate('/watchlist')}><Crown />Watch List</Button>
-        </nav>
+        <div className="flex justify-end pt-4 pb-8 border-b border-border">
+          <Button onClick={handleUpdateProfile} disabled={isUpdatingProfile}>{isUpdatingProfile ? 'Saving…' : 'Save Changes'}</Button>
+        </div>
         <div className="account-v4-sections">
-
-          {/* ─── Profile Information ─── */}
-          <section className="account-v4-section">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
-                <div className="p-1.5 rounded-md bg-primary/15">
-                  <User className="h-4 w-4 text-primary" />
-                </div>
-                Profile Information
-              </CardTitle>
-              
-            </CardHeader>
-            <CardContent className="space-y-5">
-              <div className="space-y-2">
-                <Label htmlFor="username" className="text-xs text-muted-foreground">
-                  Display Name
-                </Label>
-                <Input
-                  id="username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Enter your display name"
-                  className="bg-muted/40 border-border/60 h-11"
-                />
-              </div>
-
-              {/* Profile Picture Upload */}
-              <div className="space-y-2">
-                <Label className="text-xs text-muted-foreground">
-                  Profile Picture
-                </Label>
-                <div className="flex items-center gap-4 p-4 rounded-xl bg-muted/30 border border-border/40">
-                  <Avatar className="h-16 w-16 ring-2 ring-primary/30">
-                    <AvatarImage src={avatarUrl} alt="Avatar" />
-                    <AvatarFallback className="bg-primary text-primary-foreground text-xl font-bold">
-                      {initial}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="flex flex-col gap-1.5 flex-1">
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="image/jpeg,image/png,image/gif,image/webp,image/heic,image/*"
-                      onChange={handleFileSelect}
-                      className="hidden"
-                    />
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => fileInputRef.current?.click()}
-                      disabled={isUploadingAvatar}
-                      className="gap-2 w-fit"
-                    >
-                      <Upload className="h-3.5 w-3.5" />
-                      {isUploadingAvatar ? 'Uploading…' : 'Upload Photo'}
-                    </Button>
-                    <p className="text-[11px] text-muted-foreground">
-                      JPG · PNG · GIF · WebP · HEIC — max {MAX_PROFILE_PHOTO_SIZE_MB}MB
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Avatar URL Input */}
-              <div className="space-y-2">
-                <Label htmlFor="avatar" className="text-xs text-muted-foreground flex items-center gap-1.5">
-                  <LinkIcon className="h-3 w-3" />
-                  Or paste an image URL
-                </Label>
-                <Input
-                  id="avatar"
-                  value={avatarUrl}
-                  onChange={(e) => setAvatarUrl(e.target.value)}
-                  placeholder="https://example.com/avatar.jpg"
-                  className="bg-muted/40 border-border/60 h-11"
-                />
-              </div>
-
-              <Button
-                onClick={handleUpdateProfile}
-                disabled={isUpdatingProfile}
-                className="w-full md:w-auto"
-              >
-                {isUpdatingProfile ? 'Saving…' : 'Save Changes'}
-              </Button>
-            </CardContent>
-          </section>
 
           {/* ─── Email ─── */}
           <section className="account-v4-section">
