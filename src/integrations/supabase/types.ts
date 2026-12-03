@@ -25,6 +25,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged?: boolean
           created_at?: string
@@ -53,6 +54,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -71,6 +73,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -112,6 +115,7 @@ export type Database = {
           uploader_id: string | null
           view_count: number | null
         }
+        ComputedFields: never
         Insert: {
           banner_image?: string | null
           content_rating?: string | null
@@ -180,6 +184,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           anime_id: string
           created_at?: string
@@ -236,6 +241,7 @@ export type Database = {
           target_url: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -272,6 +278,7 @@ export type Database = {
           is_like: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comment_id: string
           created_at?: string
@@ -307,6 +314,7 @@ export type Database = {
           reply_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comment_id: string
           created_at?: string
@@ -369,6 +377,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           comment_id: string
@@ -408,6 +417,7 @@ export type Database = {
           parent_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -473,6 +483,7 @@ export type Database = {
           title: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_recap?: string | null
           ai_recap_generated_at?: string | null
@@ -491,7 +502,7 @@ export type Database = {
           outro_end_time?: number | null
           outro_start_time?: number | null
           season_id: string
-          short_id?: string | null
+          short_id?: never
           sub_video_url?: string | null
           thumbnail?: string | null
           title: string
@@ -515,7 +526,7 @@ export type Database = {
           outro_end_time?: number | null
           outro_start_time?: number | null
           season_id?: string
-          short_id?: string | null
+          short_id?: never
           sub_video_url?: string | null
           thumbnail?: string | null
           title?: string
@@ -550,6 +561,7 @@ export type Database = {
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           anime_id: string
           created_at?: string
@@ -616,6 +628,7 @@ export type Database = {
           updated_at: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           anime_plus_source_type?: string | null
           anime_plus_source_url?: string | null
@@ -680,6 +693,7 @@ export type Database = {
           updated_at: string
           webhook_url: string
         }
+        ComputedFields: never
         Insert: {
           attempt_count?: number
           created_at?: string
@@ -741,6 +755,7 @@ export type Database = {
           seq: number
           tx_id: unknown
         }
+        ComputedFields: never
         Insert: {
           action: string
           anime_id?: string | null
@@ -773,6 +788,7 @@ export type Database = {
           created_at: string
           id: number
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           created_at?: string
@@ -795,6 +811,7 @@ export type Database = {
           pruned_seq: number | null
           pruned_tx: unknown
         }
+        ComputedFields: never
         Insert: {
           dispatch_url: string
           id: number
@@ -821,6 +838,7 @@ export type Database = {
           created_at: string
           nonce: string
         }
+        ComputedFields: never
         Insert: {
           connection_id: string
           created_at?: string
@@ -847,6 +865,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           anime_id?: string | null
           body: string
@@ -886,6 +905,7 @@ export type Database = {
           last_used_at: string | null
           name: string
         }
+        ComputedFields: never
         Insert: {
           allowed_domain?: string | null
           created_at?: string
@@ -917,6 +937,7 @@ export type Database = {
           last_fetched_at: string
           partner_key_id: string
         }
+        ComputedFields: never
         Insert: {
           anime_id: string
           fetch_count?: number
@@ -972,6 +993,7 @@ export type Database = {
           partner_key_id: string
           requested_at: string
         }
+        ComputedFields: never
         Insert: {
           anime_id: string
           delivered_at?: string | null
@@ -1028,6 +1050,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           failed_attempts?: number
           iterations: number
@@ -1057,6 +1080,7 @@ export type Database = {
           token_hash: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at: string
@@ -1079,6 +1103,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -1106,6 +1131,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auth: string
           created_at?: string
@@ -1140,6 +1166,7 @@ export type Database = {
           user_id: string | null
           watch_party_id: string | null
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           context?: string
@@ -1194,6 +1221,7 @@ export type Database = {
           request_count: number
           window_started_at: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           expires_at: string
@@ -1221,6 +1249,7 @@ export type Database = {
           season_number: number
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           anime_id: string
           content_revision?: number
@@ -1272,6 +1301,7 @@ export type Database = {
           sent_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           episode_id: string
           id?: string
@@ -1304,6 +1334,7 @@ export type Database = {
           uploaded_by: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           banner_url?: string | null
           created_at?: string
@@ -1351,6 +1382,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration?: number
@@ -1381,6 +1413,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1413,6 +1446,7 @@ export type Database = {
           last_used_at: string
           token_hash: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at: string
@@ -1436,6 +1470,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           created_at?: string
@@ -1471,6 +1506,7 @@ export type Database = {
           user_id: string
           views: number
         }
+        ComputedFields: never
         Insert: {
           anime_ids?: string[]
           created_at?: string
@@ -1514,6 +1550,7 @@ export type Database = {
           video_url: string
           view_count: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1571,6 +1608,7 @@ export type Database = {
           short_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -1602,6 +1640,7 @@ export type Database = {
           short_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1629,19 +1668,20 @@ export type Database = {
           created_at: string
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           created_at?: string
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -1655,6 +1695,7 @@ export type Database = {
           user_id: string | null
           user_ip: string | null
         }
+        ComputedFields: never
         Insert: {
           expires_at?: number | null
           id?: string
@@ -1695,6 +1736,7 @@ export type Database = {
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           anime_id: string
           created_at?: string
@@ -1753,6 +1795,7 @@ export type Database = {
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           anime_id: string
           created_at?: string
@@ -1808,6 +1851,7 @@ export type Database = {
           is_active: boolean
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1834,6 +1878,7 @@ export type Database = {
           used_at: string | null
           used_by: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -1857,6 +1902,7 @@ export type Database = {
           email: string
           unlocked_at: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -1882,6 +1928,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           created_at?: string
@@ -1913,6 +1960,7 @@ export type Database = {
           reason: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           banned_at?: string
           created_at?: string
@@ -1938,6 +1986,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           anime_id: string
           created_at?: string
@@ -1982,6 +2031,7 @@ export type Database = {
           user_id: string
           watch_count: number | null
         }
+        ComputedFields: never
         Insert: {
           genre: string
           id?: string
@@ -2005,6 +2055,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2057,6 +2108,7 @@ export type Database = {
           video_profile: string | null
           worker_id: string | null
         }
+        ComputedFields: never
         Insert: {
           audio_channels?: number | null
           audio_codec?: string | null
@@ -2163,6 +2215,7 @@ export type Database = {
           updated_at: string
           view_count: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -2221,6 +2274,7 @@ export type Database = {
           user_id: string
           watched_at: string
         }
+        ComputedFields: never
         Insert: {
           anime_id: string
           completed?: boolean | null
@@ -2290,6 +2344,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           episode_id: string
@@ -2338,6 +2393,7 @@ export type Database = {
           season_number: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           anime_id: string
           anime_title: string
@@ -2420,6 +2476,7 @@ export type Database = {
           user_id: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           joined_at?: string
@@ -2454,6 +2511,7 @@ export type Database = {
           user_id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2503,6 +2561,7 @@ export type Database = {
           updated_at: string | null
           view_count: number | null
         }
+        ComputedFields: never
         Insert: {
           banner_image?: string | null
           cover_image?: string | null
@@ -2570,6 +2629,7 @@ export type Database = {
           uploader_id: string | null
           view_count: number | null
         }
+        ComputedFields: never
         Insert: {
           banner_image?: string | null
           content_rating?: string | null
@@ -2653,6 +2713,7 @@ export type Database = {
           title: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "episodes_season_id_fkey"
@@ -2702,6 +2763,7 @@ export type Database = {
           season_number: number | null
           title: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "seasons_anime_id_fkey"
@@ -2789,7 +2851,7 @@ export type Database = {
       }
       end_watch_party: { Args: { party_uuid: string }; Returns: boolean }
       get_my_active_token_access: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           expires_at: number
           token_id: string
@@ -2797,7 +2859,7 @@ export type Database = {
       }
       get_token_duration: { Args: { _token_id: string }; Returns: number }
       get_token_metadata: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           duration_hours: number
           issuer_email: string
@@ -2806,7 +2868,10 @@ export type Database = {
           token_used_at: string
         }[]
       }
-      get_token_system_status: { Args: never; Returns: boolean }
+      get_token_system_status: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -2814,7 +2879,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      home_latest_catalogue: { Args: never; Returns: Json }
+      home_latest_catalogue: { Args: Record<PropertyKey, never>; Returns: Json }
       hub_claim_connections: {
         Args: { _lease_seconds?: number; _limit?: number }
         Returns: {
@@ -2876,7 +2941,7 @@ export type Database = {
         }[]
       }
       hub_head: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           oldest_seq: number
           oldest_tx: string
@@ -2915,7 +2980,7 @@ export type Database = {
         Args: { _party_id: string; _user_id: string }
         Returns: boolean
       }
-      is_upload_locked: { Args: never; Returns: boolean }
+      is_upload_locked: { Args: Record<PropertyKey, never>; Returns: boolean }
       mark_continue_watching_done: {
         Args: {
           _anime_id: string
