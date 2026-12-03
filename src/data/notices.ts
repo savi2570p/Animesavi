@@ -11,6 +11,18 @@ export interface SiteNotice {
 
 export const SITE_NOTICES: SiteNotice[] = [
   {
+    id: 'winter-mode-2026-12-03',
+    date: '2026-12-03',
+    category: 'Service update',
+    title: 'Limited-time Winter Mode is here',
+    summary: 'Tap the snowflake icon next to your profile to turn on Winter Mode. It is available until 31 January 2027.',
+    details: [
+      'Winter Mode adds an icy theme, snow on buttons and tiles, frosty anime cards and gentle snowfall.',
+      'Tap the snowflake again at any time to return to the normal theme. Your choice is saved on this browser.',
+      'This is temporary: after 31 January 2027 the snowflake icon and Winter Mode are removed automatically.',
+    ],
+  },
+  {
     id: 'security-fixes-2026-11-28',
     date: '2026-11-28',
     category: 'Security',

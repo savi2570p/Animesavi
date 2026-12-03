@@ -1262,7 +1262,7 @@ html.winter-mode button.inline-flex:not([role="switch"]):not([role="checkbox"]):
 html.winter-mode a.inline-flex[class*="h-10"]::before,
 html.winter-mode a.inline-flex[class*="h-11"]::before {
   content: ""; position: absolute; left: -1px; right: -1px; top: -7px; height: 14px; pointer-events: none; z-index: 2;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='.55' stop-color='%23eef7ff'/><stop offset='1' stop-color='%23b9dcf5'/></linearGradient></defs><path fill='url(%23g)' d='M0 14 C8 6 16 4 26 8 C34 2 46 1 56 7 C66 3 74 2 84 8 C94 1 108 0 118 7 C128 3 138 3 146 8 C156 2 170 1 180 7 C188 4 196 6 200 12 L200 15 C196 15 194 19 192 21 C190 18 188 15 184 15 C176 15 172 17 170 22 C168 17 164 15 156 15 L120 15 C116 15 114 19 112 23 C110 18 106 15 100 15 L64 15 C60 15 58 18 56 21 C54 17 50 15 44 15 L20 15 C16 15 14 18 12 20 C10 16 6 15 0 15 Z'/><path fill='%23ffffff' opacity='.9' d='M10 9 C30 4 50 5 70 8 C90 4 120 3 150 7 C170 4 185 6 195 9' stroke='%23ffffff' stroke-width='1.4' fill-opacity='0'/></svg>") center top / 100% 100% no-repeat;
+  background: var(--winter-snow-cap) center top / 100% 100% no-repeat;
   filter: drop-shadow(0 1px 1.5px hsl(205 60% 40% / .35));
   transition: transform .4s cubic-bezier(.22,.9,.3,1);
 }
@@ -1302,3 +1302,31 @@ html.winter-mode .poster-card-img { transition: filter .9s cubic-bezier(.22,.9,.
 @keyframes winterSpin { to { transform: rotate(360deg); } }
 @keyframes winterFade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .winter-loader, .winter-loader-flake { animation: none; } }
+
+html.winter-mode { --winter-snow-cap: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='.55' stop-color='%23eef7ff'/><stop offset='1' stop-color='%23b9dcf5'/></linearGradient></defs><path fill='url(%23g)' d='M0 14 C8 6 16 4 26 8 C34 2 46 1 56 7 C66 3 74 2 84 8 C94 1 108 0 118 7 C128 3 138 3 146 8 C156 2 170 1 180 7 C188 4 196 6 200 12 L200 15 C196 15 194 19 192 21 C190 18 188 15 184 15 C176 15 172 17 170 22 C168 17 164 15 156 15 L120 15 C116 15 114 19 112 23 C110 18 106 15 100 15 L64 15 C60 15 58 18 56 21 C54 17 50 15 44 15 L20 15 C16 15 14 18 12 20 C10 16 6 15 0 15 Z'/><path fill='%23ffffff' opacity='.9' d='M10 9 C30 4 50 5 70 8 C90 4 120 3 150 7 C170 4 185 6 195 9' stroke='%23ffffff' stroke-width='1.4' fill-opacity='0'/></svg>"); }
+/* Snow wrapping round icon buttons */
+html.winter-mode button[class*="rounded-full"]:not([role="switch"]):not(.winter-toggle) { position: relative; overflow: visible; }
+html.winter-mode button[class*="rounded-full"]:not([role="switch"]):not(.winter-toggle)::before {
+  display: block !important; content: ""; position: absolute; inset: -2px; height: auto; left: -2px; right: -2px; top: -3px;
+  border-radius: 50%; border: 3.5px solid #f4faff; border-bottom-color: transparent; border-left-width: 3px; border-right-width: 3px;
+  background: radial-gradient(circle at 28% 6%, #fff 2.5px, transparent 3px), radial-gradient(circle at 70% 4%, #fff 2.5px, transparent 3px);
+  filter: drop-shadow(0 1px 1px hsl(205 60% 40% / .4)); pointer-events: none; z-index: 2;
+}
+/* Snow caps on Platforms and Clones tiles */
+html.winter-mode .catalogue-channel-tile { position: relative; overflow: visible; }
+html.winter-mode .catalogue-channel-tile::before {
+  content: ""; position: absolute; left: -4px; right: -4px; top: -10px; height: 18px; z-index: 3; pointer-events: none;
+  background: var(--winter-snow-cap) center top / 100% 100% no-repeat; filter: drop-shadow(0 1px 2px hsl(205 60% 40% / .4));
+}
+/* Snowfall */
+html.winter-mode body::after {
+  content: ""; position: fixed; inset: -100px 0 0; pointer-events: none; z-index: 60;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent), radial-gradient(3px 3px at 90px 120px, #fff, transparent),
+    radial-gradient(2px 2px at 160px 60px, #fff, transparent), radial-gradient(1.5px 1.5px at 60px 170px, #fff, transparent),
+    radial-gradient(2.5px 2.5px at 130px 190px, #fff, transparent);
+  background-size: 200px 200px; opacity: .55; animation: winterSnow 14s linear infinite;
+}
+@keyframes winterSnow { from { background-position: 0 0; } to { background-position: 60px 400px; } }
+@media (prefers-reduced-motion: reduce) { html.winter-mode body::after { animation: none; } }
+html.perf-low.winter-mode body::after { animation: none; opacity: .3; }

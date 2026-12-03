@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { WinterNotice } from './WinterNotice';
 import { SideRail } from './SideRail';
 import { ContinueWatchingNotification } from '@/components/home/ContinueWatchingNotification';
 import { AnimatedPage } from './AnimatedPage';
@@ -36,6 +37,7 @@ export function MainLayout() {
         )}
       </main>
       <Footer />
+      <WinterNotice />
       <ContinueWatchingNotification />
     </div>
   );
