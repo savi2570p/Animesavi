@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useLocation } from 'react-router-dom';
 import { applyWinterTheme, readWinterTheme } from '@/lib/winterTheme';
 
-/** Shows snowfall site-wide whenever <html> has the winter-mode class. */
+export function allowsWinterSnowfall(pathname: string): boolean {
+  return pathname === '/' || /^\/welcome\/?$/.test(pathname) || /^\/anime\/[^/]+\/?$/.test(pathname);
+}
+
+/** Snowfall is decorative only on Welcome, Home and anime details, never players. */
 export function WinterSnowfallHost() {
+  const { pathname } = useLocation();
   const [on, setOn] = useState(() => document.documentElement.classList.contains('winter-mode'));
   useEffect(() => {
     const el = document.documentElement;
@@ -12,7 +18,7 @@ export function WinterSnowfallHost() {
     mo.observe(el, { attributes: true, attributeFilter: ['class'] });
     return () => mo.disconnect();
   }, []);
-  return on ? createPortal(<WinterSnowfall />, document.body) : null;
+  return on && allowsWinterSnowfall(pathname) ? createPortal(<WinterSnowfall />, document.body) : null;
 }
 
 /** Canvas snowfall: flakes drift down with gentle sway; pauses in hidden tabs. */

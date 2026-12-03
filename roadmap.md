@@ -1,4 +1,7 @@
 ## Nov 23 API Hub
+<!-- Winter page effects -->
+- [x] Limit snowfall to Welcome, homepage and anime details; add hero Watch Now snow cap
+
 - [x] Public keyless catalogue API (/v1) with cursor pages, ETags and OpenAPI
 - [x] Change tracking on anime/seasons/episodes + change feed with 30-day history
 - [x] One-click pairing with endpoint verification, signed webhooks, retries, rotation, disconnect

@@ -214,9 +214,9 @@ const App = () => (
       <MiniPlayerProvider>
         <TooltipProvider>
           <Toaster />
-          <WinterSnowfallHost />
           <Sonner />
           <BrowserRouter>
+            <WinterSnowfallHost />
             <PopupQueueProvider>
               {/* Global overlays/initializers are non-essential: if any of them
                   crash, they disappear silently instead of blanking the app. */}

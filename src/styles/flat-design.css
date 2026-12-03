@@ -1259,6 +1259,7 @@ html.winter-mode body {
 html.winter-mode button:not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not(.winter-toggle):not([data-radix-collection-item]),
 html.winter-mode a.inline-flex[class*="rounded"] { position: relative; overflow: visible; }
 html.winter-mode button.inline-flex:not([role="switch"]):not([role="checkbox"]):not(.winter-toggle)::before,
+html.winter-mode .home-hero-cta.is-primary::before,
 html.winter-mode a.inline-flex[class*="h-10"]::before,
 html.winter-mode a.inline-flex[class*="h-11"]::before {
   content: ""; position: absolute; left: -1px; right: -1px; top: -7px; height: 14px; pointer-events: none; z-index: 2;
@@ -1266,6 +1267,7 @@ html.winter-mode a.inline-flex[class*="h-11"]::before {
   filter: drop-shadow(0 1px 1.5px hsl(205 60% 40% / .35));
   transition: transform .4s cubic-bezier(.22,.9,.3,1);
 }
+html.winter-mode .home-hero-cta.is-primary { position: relative; overflow: visible; }
 html.winter-mode button.inline-flex[class*="h-7"]::before,
 html.winter-mode button.inline-flex[class*="w-8"]::before,
 html.winter-mode button.inline-flex[class*="w-9"]::before,
