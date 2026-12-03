@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { SearchSuggestions } from '@/components/SearchSuggestions';
 import logo from '@/assets/logo.png';
+import { SeasonalLogo } from '@/components/layout/SeasonalLogo';
 
 interface HeroTitle {
   id: string;
@@ -86,7 +87,7 @@ export const HomeSearchHero = memo(function HomeSearchHero({ plusBrand = false, 
 
       <div className="container max-w-3xl flex flex-col items-center text-center">
         <div className="flex items-center gap-3">
-          <img src={logo} alt="" className="home-search-hero-logo" />
+          {plusBrand ? <SeasonalLogo alt="" className="home-search-hero-logo" /> : <img src={logo} alt="" className="home-search-hero-logo" />}
           <span className="font-heading text-3xl md:text-5xl font-bold tracking-tight leading-none">
             <span className="text-primary">Anime</span>Savi{plusBrand && <sup className="home-search-plus text-primary">+</sup>}
           </span>

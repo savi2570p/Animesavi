@@ -1,4 +1,9 @@
 ## Nov 23 API Hub
+## Dec 3 seasonal logos
+- [x] Keep personal Winter Mode switching as confirmed; do not add an admin/database control
+- [x] Preload supplied winter/original logos and switch Navbar/Welcome without changing their layout
+- [x] Verify switching handler, unchanged logo dimensions, and refresh persistence at desktop/phone widths (verification popup blocks direct taps and unobstructed screenshots; physical devices/PWA not tested)
+
 <!-- Winter page effects -->
 - [x] Limit snowfall to Welcome, homepage and anime details; add hero Watch Now snow cap
 

@@ -42,7 +42,7 @@ import {
 import { useState, useEffect, useRef } from 'react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { toast } from 'sonner';
-import logo from '@/assets/logo.png';
+import { SeasonalLogo } from './SeasonalLogo';
 import { ViewPartyDialog } from '@/components/WatchParty';
 import { useNotifications } from '@/hooks/useNotifications';
 import { rememberAccount } from '@/components/AccountSwitcher';
@@ -350,8 +350,7 @@ export function Header() {
             {!isMobileOS && menuButton}
             <Link to="/welcome" className="nav-logo-v8 group relative flex-shrink-0" aria-label="Welcome">
               <span className="absolute inset-0 rounded-lg bg-primary/30 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <img
-                src={logo}
+              <SeasonalLogo
                 alt="Anime Savi"
                 className="relative block h-6 w-6 sm:h-8 sm:w-8 rounded-lg object-contain ring-1 ring-border/50 group-hover:ring-primary/50 transition-colors duration-200"
               />
