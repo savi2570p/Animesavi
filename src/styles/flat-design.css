@@ -1261,18 +1261,10 @@ html.winter-mode a.inline-flex[class*="rounded"] { position: relative; overflow:
 html.winter-mode button.inline-flex:not([role="switch"]):not([role="checkbox"]):not(.winter-toggle)::before,
 html.winter-mode a.inline-flex[class*="h-10"]::before,
 html.winter-mode a.inline-flex[class*="h-11"]::before {
-  content: ""; position: absolute; left: 4px; right: 4px; top: -5px; height: 10px; pointer-events: none; z-index: 2;
-  background:
-    radial-gradient(circle at 6% 30%, #fff 4px, transparent 4.5px),
-    radial-gradient(circle at 18% 40%, #fff 5px, transparent 5.5px),
-    radial-gradient(circle at 32% 25%, #fff 4px, transparent 4.5px),
-    radial-gradient(circle at 47% 45%, #fff 5px, transparent 5.5px),
-    radial-gradient(circle at 62% 30%, #fff 4px, transparent 4.5px),
-    radial-gradient(circle at 76% 42%, #fff 5px, transparent 5.5px),
-    radial-gradient(circle at 92% 28%, #fff 4px, transparent 4.5px),
-    linear-gradient(#fff, #fff) center 3px / 100% 5px no-repeat;
-  border-radius: 6px 6px 2px 2px;
-  filter: drop-shadow(0 1px 1px hsl(200 40% 60% / .5));
+  content: ""; position: absolute; left: -1px; right: -1px; top: -7px; height: 14px; pointer-events: none; z-index: 2;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='.55' stop-color='%23eef7ff'/><stop offset='1' stop-color='%23b9dcf5'/></linearGradient></defs><path fill='url(%23g)' d='M0 14 C8 6 16 4 26 8 C34 2 46 1 56 7 C66 3 74 2 84 8 C94 1 108 0 118 7 C128 3 138 3 146 8 C156 2 170 1 180 7 C188 4 196 6 200 12 L200 15 C196 15 194 19 192 21 C190 18 188 15 184 15 C176 15 172 17 170 22 C168 17 164 15 156 15 L120 15 C116 15 114 19 112 23 C110 18 106 15 100 15 L64 15 C60 15 58 18 56 21 C54 17 50 15 44 15 L20 15 C16 15 14 18 12 20 C10 16 6 15 0 15 Z'/><path fill='%23ffffff' opacity='.9' d='M10 9 C30 4 50 5 70 8 C90 4 120 3 150 7 C170 4 185 6 195 9' stroke='%23ffffff' stroke-width='1.4' fill-opacity='0'/></svg>") center top / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1.5px hsl(205 60% 40% / .35));
+  transition: transform .4s cubic-bezier(.22,.9,.3,1);
 }
 html.winter-mode button.inline-flex[class*="h-7"]::before,
 html.winter-mode button.inline-flex[class*="w-8"]::before,
@@ -1300,3 +1292,13 @@ html.winter-mode .poster-card-img { transition: filter .9s cubic-bezier(.22,.9,.
 @media (prefers-reduced-motion: reduce) {
   html.winter-mode .poster-card-art::after, html.winter-mode .poster-card-img, .winter-toggle { transition: none; }
 }
+
+/* Winter theme transition loader */
+.winter-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: hsl(210 40% 6% / .82); color: #e6f4ff; animation: winterFade .25s ease-out; }
+.winter-loader-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 0 24px; }
+.winter-loader-flake { width: 44px; height: 44px; color: #cfeaff; animation: winterSpin 1.6s linear infinite; filter: drop-shadow(0 0 10px hsl(200 90% 75% / .6)); }
+.winter-loader-title { font-size: 1.05rem; font-weight: 600; letter-spacing: .02em; }
+.winter-loader-sub { font-size: .8rem; opacity: .7; }
+@keyframes winterSpin { to { transform: rotate(360deg); } }
+@keyframes winterFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .winter-loader, .winter-loader-flake { animation: none; } }

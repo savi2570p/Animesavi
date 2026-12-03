@@ -90,9 +90,9 @@ export default function ShadowHome() {
     })();
     supabase
       .from('episodes')
-      .select('id, episode_number, thumbnail, season:season_id ( season_number, anime:anime_id ( title, cover_image, type, is_eng_dub, is_sub_only, genres ) )')
+      .select('id, episode_number, thumbnail, season:season_id ( season_number, anime:anime_id ( id, title, cover_image, type, is_eng_dub, is_sub_only, genres ) )')
       .order('created_at', { ascending: false })
-      .limit(24)
+      .limit(80)
       .then(({ data }) => setEpisodes(((data as any) || []).filter((e: Ep) => e.season?.anime)));
     };
     load();
@@ -218,7 +218,11 @@ export default function ShadowHome() {
 
         <h2 className="mt-12 mb-4 text-lg font-semibold">New Episodes</h2>
         <div className="flex gap-4 overflow-x-auto pb-4 snap-row">
-          {episodes.filter((ep) => visible(ep.season?.anime)).map((ep) => (
+          {Object.values(episodes.filter((ep) => visible(ep.season?.anime)).reduce((acc, ep) => {
+            const key = (ep.season?.anime as any)?.id || ep.season?.anime?.title || ep.id;
+            if (acc[key]) acc[key].count += 1; else acc[key] = { ep, count: 1 };
+            return acc;
+          }, {} as Record<string, { ep: Ep; count: number }>)).slice(0, 24).map(({ ep, count }) => (
             <button key={ep.id} onClick={() => navigate(`/s2/${ep.id}?from=home-v2`)}
               className="group w-[220px] md:w-[280px] shrink-0 text-left">
               <div className="relative aspect-video overflow-hidden rounded-xl bg-muted ring-1 ring-border group-hover:ring-primary/60 transition">
@@ -230,7 +234,7 @@ export default function ShadowHome() {
                 </div>
               </div>
               <p className="mt-2 text-sm font-semibold line-clamp-1">{ep.season?.anime?.title}</p>
-              <p className="text-xs text-muted-foreground">S{ep.season?.season_number} · Episode {ep.episode_number}</p>
+              <p className="text-xs text-muted-foreground">S{ep.season?.season_number} · Episode {ep.episode_number}{count > 1 ? ` · ${count} new episodes` : ''}</p>
             </button>
           ))}
         </div>
