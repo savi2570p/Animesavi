@@ -1344,11 +1344,17 @@ html.perf-low.winter-mode body::after { animation: none; opacity: .3; }
 .account-v5 .account-v4-sections .account-v4-section { background: transparent; border: 0; border-bottom: 1px solid hsl(var(--border)); border-radius: 0; box-shadow: none; }
 .account-v5 .account-v4-sections .account-v4-section > div { padding-inline: 0; }
 
-/* PC: transparent navbar */
+/* PC: liquid-glass navbar; on home it floats over the banner */
 @media (min-width: 1024px) {
-  header.nav-v6, header.nav-v6 > div, header.nav-v6 > div > div:first-child {
-    background: transparent !important; border-color: transparent !important; box-shadow: none !important;
-    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  header.nav-v6 > div, header.nav-v6 > div > div:first-child { background: transparent !important; box-shadow: none !important; }
+  header.nav-v6 {
+    background: linear-gradient(180deg, hsl(0 0% 100% / .10), hsl(0 0% 100% / .03)) !important;
+    backdrop-filter: blur(20px) saturate(170%) !important; -webkit-backdrop-filter: blur(20px) saturate(170%) !important;
+    border-bottom: 1px solid hsl(0 0% 100% / .12) !important;
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / .18), 0 8px 24px -12px hsl(0 0% 0% / .5) !important;
   }
-  header.nav-v6::before, header.nav-v6::after, header.nav-v6 > div::before, header.nav-v6 > div::after { background: transparent !important; box-shadow: none !important; }
+  .app-shell-ra[data-home='true'] > header.nav-v6 { margin-bottom: -58px; }
+  .app-shell-ra[data-home='true'] > main { padding-top: 0 !important; }
+  .app-shell-ra[data-home='true'] > main > :first-child { margin-top: 0 !important; padding-top: 0 !important; }
+  html.perf-low header.nav-v6 { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: hsl(0 0% 6% / .75) !important; }
 }
