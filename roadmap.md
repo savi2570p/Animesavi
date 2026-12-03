@@ -1,5 +1,10 @@
 ## Nov 23 API Hub
 ## Dec 3 seasonal logos
+## Dec 3 Winter release and persistence checks
+- [x] Update What's New and release archive to S2 V3.2 [Winter], 4MB, preserving previous releases
+- [x] Test both winter states, loaded logos and moving snowfall across fresh Chromium processes with persistent phone/desktop profiles; confirm published standalone manifest and real What's New popup
+- [ ] Actual installed PWA/device restart test: requires a physical installed device, unavailable in sandbox
+
 - [x] Keep personal Winter Mode switching as confirmed; do not add an admin/database control
 - [x] Preload supplied winter/original logos and switch Navbar/Welcome without changing their layout
 - [x] Verify switching handler, unchanged logo dimensions, and refresh persistence at desktop/phone widths (verification popup blocks direct taps and unobstructed screenshots; physical devices/PWA not tested)

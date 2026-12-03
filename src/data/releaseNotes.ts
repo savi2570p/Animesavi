@@ -14,9 +14,9 @@ export interface VersionGroup {
   items: ChangelogItem[];
 }
 
-export const APP_VERSION = 'S2-V3.1';
-export const RELEASE_DATE = 'November 28, 2026';
-export const DOWNLOAD_SIZE_MB = 12;
+export const APP_VERSION = 'S2 V3.2 [Winter]';
+export const RELEASE_DATE = 'December 3, 2026';
+export const DOWNLOAD_SIZE_MB = 4;
 
 export const BETA_NOTE =
   'Shadow link v2 is now running BETA 3 — a minimal, branding-free standalone player with in-player episode switching and an auto-hiding title overlay.';
@@ -25,6 +25,19 @@ export const VERSION_GROUPS: VersionGroup[] = [
   {
     version: APP_VERSION,
     date: RELEASE_DATE,
+    highlight: 'Winter arrives on AnimeSavi+: seasonal logos, falling snow and frosty details, with fixes for artwork and phone layouts.',
+    items: [
+      { icon: '❄️', badge: 'NEW', title: 'Personal Winter Mode', desc: 'Use the snowflake beside your profile to turn the winter theme on or off. Available through January 31, 2027.' },
+      { icon: '🧊', badge: 'NEW', title: 'Seasonal AnimeSavi+ Logos', desc: 'The navbar and Welcome page show the icy blue logo in Winter Mode and the original neon-green logo when it is off. Both logos preload and follow your saved preference.' },
+      { icon: '🌨️', badge: 'IMPROVED', title: 'Snow That Actually Falls', desc: 'Gently drifting snow appears on Welcome, Home and anime details only — never over the video player. Animation pauses when the app is hidden and respects reduced motion.' },
+      { icon: '✨', badge: 'IMPROVED', title: 'Frosty Finishing Touches', desc: 'Snow caps on buttons, rounded icons, Platforms and Clones, smoother freezing card effects, and a winter switching screen.' },
+      { icon: '📱', badge: 'FIX', title: 'Catalogue & Layout Fixes', desc: 'Better-fitting Crunchy and MuseIN phone cards, one card per series in Home V2 Latest Episodes, and refreshed Account and Preferences pages.' },
+      { icon: '🔐', badge: 'FIX', title: 'Recent Security Fixes', desc: 'Protected featured-title edits, room-membership checks for party chat, stronger PIN-screen isolation, and website ownership verification for API pairing.' },
+    ],
+  },
+  {
+    version: 'S2-V3.1',
+    date: 'November 28, 2026',
     highlight: 'Performance, stability and security fixes, with faster player startup and improvements across AnimeSavi+.',
     items: [
       { icon: '🎬', badge: 'IMPROVED', title: 'Faster Playback Startup', desc: 'Lighter episode loading and shared streaming settings for movies and series on phones and computers. Playback speed still depends on your connection and video host.' },
