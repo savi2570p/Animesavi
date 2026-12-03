@@ -1343,3 +1343,12 @@ html.perf-low.winter-mode body::after { animation: none; opacity: .3; }
 .settings-v6-pill { margin-top: .75rem; display: flex; align-items: center; gap: .75rem; padding: .55rem .75rem; border-radius: .5rem; background: hsl(var(--card)); cursor: pointer; }
 .account-v5 .account-v4-sections .account-v4-section { background: transparent; border: 0; border-bottom: 1px solid hsl(var(--border)); border-radius: 0; box-shadow: none; }
 .account-v5 .account-v4-sections .account-v4-section > div { padding-inline: 0; }
+
+/* PC: transparent navbar */
+@media (min-width: 1024px) {
+  header.nav-v6, header.nav-v6 > div, header.nav-v6 > div > div:first-child {
+    background: transparent !important; border-color: transparent !important; box-shadow: none !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  }
+  header.nav-v6::before, header.nav-v6::after, header.nav-v6 > div::before, header.nav-v6 > div::after { background: transparent !important; box-shadow: none !important; }
+}
