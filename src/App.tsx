@@ -56,6 +56,7 @@ const EpisodeEdit = lazy(() => import("./pages/EpisodeEdit"));
 const Admin = lazy(() => import("./pages/Admin"));
 const Settings = lazy(() => import("./pages/Settings"));
 const Profile = lazy(() => import("./pages/Profile"));
+const GlobalChat = lazy(() => import("./pages/GlobalChat"));
 const UserStats = lazy(() => import("./pages/UserStats"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const ExternalPlayer = lazy(() => import("./pages/ExternalPlayer"));
@@ -302,6 +303,7 @@ const App = () => (
                     <Route path="/admin/partners" element={<RequireAdmin><AdminPartners /></RequireAdmin>} />
                     <Route path="/settings" element={<Settings />} />
                     <Route path="/profile" element={<Profile />} />
+                    <Route path="/global-chat" element={<GlobalChat />} />
                     <Route path="/stats" element={<UserStats />} />
                     <Route path="/downloads" element={<Downloads />} />
                     <Route path="/watchlist" element={<WatchList />} />

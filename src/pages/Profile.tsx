@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { toast } from 'sonner';
-import { User, Mail, Lock, Palette, Camera, Upload, Link as LinkIcon, Crown, ShieldAlert, Pencil, Calendar, LogOut, BadgeCheck } from 'lucide-react';
+import { User, Mail, Lock, Palette, Camera, Upload, Link as LinkIcon, Crown, ShieldAlert, Pencil, Calendar, LogOut, BadgeCheck, MessagesSquare } from 'lucide-react';
 import { hasValidTokenAccess } from '@/components/AccessBanner';
 import { PremiumBadge } from '@/components/TokenCrownBadge';
 import { z } from 'zod';
@@ -320,6 +320,7 @@ export default function Profile() {
           <Button variant="glass" size="sm" onClick={() => navigate('/settings')}><Palette />Settings</Button>
           <Button variant="glass" size="sm" onClick={() => navigate('/stats')}><User />Watch Stats</Button>
           <Button variant="glass" size="sm" onClick={() => navigate('/watchlist')}><Crown />Watch List</Button>
+          <Button variant="glass" size="sm" onClick={() => navigate('/global-chat')}><MessagesSquare />Global Chat</Button>
         </nav>
 
         <div className="grid md:grid-cols-2 gap-x-6 gap-y-5">

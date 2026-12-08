@@ -1,3 +1,8 @@
+## Dec 8 Global Chat
+- [x] Add a members-only Global Chat page linked from Account in the existing plain style
+- [x] Add live messages, profiles, validation, sending and own/admin moderation
+- [x] Verify desktop/mobile sending, realtime updates, deletion and signed-out access
+
 ## Nov 23 API Hub
 ## Dec 3 seasonal logos
 ## Dec 3 Winter release and persistence checks

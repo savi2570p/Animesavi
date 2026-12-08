@@ -169,6 +169,13 @@
       "when": 1795842588537,
       "tag": "0023_restrict_featured_and_party_chat",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796690891214,
+      "tag": "0024_create_global_chat_messages",
+      "breakpoints": true
     }
   ]
 }
