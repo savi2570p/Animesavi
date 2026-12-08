@@ -410,7 +410,7 @@ html.perf-low .home-search-hero-art { display: none; }
 .welcome-plus-collage .welcome-plus-poster { position: absolute; }
 .welcome-plus-collage .is-left { width: 30%; left: 0; top: 0; transform: rotate(-10deg); }
 .welcome-plus-collage .is-center { width: 44%; left: 26%; top: 8%; z-index: 1; }
-.welcome-plus-collage .is-right { width: 32%; right: 0; bottom: 0; transform: rotate(8deg); aspect-ratio: 4 / 3; z-index: 2; }
+.welcome-plus-collage .is-right { width: 32%; right: 0; bottom: 0; transform: rotate(8deg); aspect-ratio: 2 / 3; z-index: 2; }
 .welcome-plus-badge { right: 0; top: 18%; z-index: 3; border-radius: 8px; border: 1px solid hsl(var(--border)); background: hsl(var(--card)); box-shadow: var(--shadow-float); }
 .welcome-plus-icon { border-radius: 6px; border: 1px solid hsl(var(--border)); background: hsl(var(--card)); color: hsl(var(--muted-foreground)); }
 .welcome-plus-mosaic { border-radius: 12px; border: 1px solid hsl(var(--border)); background: hsl(var(--card)); }
