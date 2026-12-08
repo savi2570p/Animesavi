@@ -45,7 +45,7 @@
 - Watch party state lives in the shared watchPartySession store: only the host writes playback (host-only UPDATE), guests get a cover and reverted media events, and party sessions skip Continue Watching.
 - Clone sites forbidding framing get a header-only backend check and an open-directly card; never proxy or strip frame protections.
 - Progress writes use watchProgressThrottle, polls skip hidden tabs, conversion scans run daily at most, so idle tabs don't wake the database.
-- Site-wide flat styling lives in src/styles/flat-design.css (loaded after index.css) as token overrides; restyle there, not per component, for consistency.
+- Site-wide flat styling: token overrides in src/styles/flat-design.css (after index.css); restyle there, not per component.
 - One Watch Party menu entry; admin/upload in PC rail; Notifications is a page (shared useNotifications cache).
 - Phone Watch sections (MobileWatchSections) reuse page season/episode handlers.
 - getServerGroups/getServerVideoUrl use per-episode SUB/DUB files; SUB uses XPLUS, audioLocked.
@@ -53,3 +53,4 @@
 - Embed players: shared EmbedChrome UI + useEmbedHotkeys; playback/access per player.
 - Schedule sch2 UI is presentation-only over existing timezone/rollover math.
 - Winter theme: html.winter-mode token overrides, gated by winterTheme.ts.
+- /chat-history: RequireAdmin, URL-paged.

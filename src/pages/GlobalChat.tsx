@@ -1,5 +1,5 @@
 import { FormEvent, KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Loader2, MessagesSquare, Send, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -281,6 +281,7 @@ export default function GlobalChat() {
           <div className="mt-2 flex items-center justify-between gap-3 text-[11px] text-muted-foreground">
             <p className="hidden sm:block">Enter to send · Shift + Enter for a new line</p>
             <p className="sm:hidden">Be respectful to other members.</p>
+            <Link to="/chat-rules" className="underline underline-offset-2 hover:text-foreground">Chat rules</Link>
             <p className="ml-auto tabular-nums">{draft.length}/{GLOBAL_CHAT_MAX_LENGTH}</p>
           </div>
         </form>

@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { toast } from 'sonner';
-import { User, Mail, Lock, Palette, Camera, Upload, Link as LinkIcon, Crown, ShieldAlert, Pencil, Calendar, LogOut, BadgeCheck, MessagesSquare } from 'lucide-react';
+import { User, Mail, Lock, Palette, Camera, Upload, Link as LinkIcon, Crown, ShieldAlert, Pencil, Calendar, LogOut, BadgeCheck, MessagesSquare, ScrollText, History } from 'lucide-react';
 import { hasValidTokenAccess } from '@/components/AccessBanner';
 import { PremiumBadge } from '@/components/TokenCrownBadge';
 import { z } from 'zod';
@@ -39,7 +39,7 @@ const MAX_PROFILE_PHOTO_SIZE_MB = 20;
 const MAX_PROFILE_PHOTO_SIZE_BYTES = MAX_PROFILE_PHOTO_SIZE_MB * 1024 * 1024;
 
 export default function Profile() {
-  const { user, signOut } = useAuth();
+  const { user, signOut, isAdmin } = useAuth();
   const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement>(null);
   
@@ -321,6 +321,8 @@ export default function Profile() {
           <Button variant="glass" size="sm" onClick={() => navigate('/stats')}><User />Watch Stats</Button>
           <Button variant="glass" size="sm" onClick={() => navigate('/watchlist')}><Crown />Watch List</Button>
           <Button variant="glass" size="sm" onClick={() => navigate('/global-chat')}><MessagesSquare />Global Chat</Button>
+          <Button variant="glass" size="sm" onClick={() => navigate('/chat-rules')}><ScrollText />Chat Rules</Button>
+          {isAdmin && <Button variant="glass" size="sm" onClick={() => navigate('/chat-history')}><History />Chat History</Button>}
         </nav>
 
         <div className="grid md:grid-cols-2 gap-x-6 gap-y-5">
