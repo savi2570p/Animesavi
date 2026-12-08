@@ -409,7 +409,12 @@ async function pair(req: Request) {
     txt = recs.map((r) => r.join('').trim())
   } catch { /* no record */ }
   if (!txt.some((v) => timingSafeEqualStr(v, expectedTxt))) {
-    throw new HttpError(422, 'ownership_unverified', `Publish a DNS TXT record _animesavi-hub.${target.host} containing the SHA-256 hex of your challenge, then retry.`.slice(0, 200))
+    throw new HttpError(422, 'ownership_unverified', 'Webhook pairing requires DNS ownership proof. Catalogue reads remain public: import with GET /v1/catalog/anime, /seasons and /episodes, then poll GET /v1/changes without pairing.', {
+      dns_record: `_animesavi-hub.${target.host}`,
+      dns_value_format: 'Lowercase SHA-256 hex of the pending challenge',
+      catalogue_access: 'public',
+      alternative: 'polling_only',
+    })
   }
 
   // Prove the requester controls the webhook endpoint: it must echo the challenge and our nonce.

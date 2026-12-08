@@ -9,6 +9,9 @@ import { API_VERSION, DOCS_URL, INTEGRATION_PROMPT, PUBLIC_BASE_URL } from '../.
 export const API_CONNECTION_DETAILS = `AnimeSavi+ API Hub (v${API_VERSION})
 API address: ${PUBLIC_BASE_URL}
 API key: not required — catalogue reads are public
+Pairing: optional, only for signed webhooks; not required to import or poll
+Start: GET /v1/catalog/anime, /v1/catalog/seasons, /v1/catalog/episodes
+Updates: GET /v1/changes with the saved changes_cursor
 Docs: ${DOCS_URL}
 OpenAPI schema: ${PUBLIC_BASE_URL}/v1/openapi.json
 Integration prompt: ${PUBLIC_BASE_URL}/v1/integration-prompt`;
@@ -49,8 +52,11 @@ export function ApiAccessPanel() {
         </p>
       </div>
 
-      <CopyRow label="API address" value={PUBLIC_BASE_URL} hint="Paste this wherever the other site asks for an API URL or key." />
+      <CopyRow label="API address" value={PUBLIC_BASE_URL} hint="Use this as the API base URL, not as an API key. Leave the API key field empty." />
       <CopyRow label="All connection details" value={API_CONNECTION_DETAILS} hint="Address, docs and schema in one block." />
+      <p className="text-sm text-muted-foreground max-w-2xl">
+        On Lovable-hosted sites, import the catalogue and use the change feed without pairing. Webhook pairing is optional and requires control of the receiving domain’s DNS; a rejected pairing request does not block catalogue access.
+      </p>
 
       <div className="space-y-2">
         <p className="text-xs font-semibold text-foreground">Setup prompt for AI site builders</p>

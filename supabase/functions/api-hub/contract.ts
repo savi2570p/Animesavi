@@ -81,7 +81,7 @@ export function buildOpenApi() {
         post: {
           summary: 'Pair a receiving website (server-to-server)',
           requestBody: { required: true, content: { 'application/json': { schema: { $ref: '#/components/schemas/PairRequest' } } } },
-          responses: { 201: { description: 'Connected', content: { 'application/json': { schema: { $ref: '#/components/schemas/PairResponse' } } } }, 400: errResp('Invalid or unsafe input'), 422: errResp('verification_failed'), 429: errResp('rate_limited') },
+          responses: { 201: { description: 'Connected', content: { 'application/json': { schema: { $ref: '#/components/schemas/PairResponse' } } } }, 400: errResp('Invalid or unsafe input'), 422: errResp('ownership_unverified (DNS TXT proof missing) or verification_failed (webhook did not echo)'), 429: errResp('rate_limited') },
         },
       },
       '/v1/connections/me': {
@@ -193,16 +193,21 @@ OpenAPI schema: ${PUBLIC_BASE_URL}/v1/openapi.json
 - If the site already has its own anime tables, map the mirrored records into them by AnimeSavi id (add a \`source_id\` column) instead of creating duplicates. Never key by title or slug.
 
 ## 2. One-click "Connect AnimeSavi" in the existing admin area
+Catalogue access is public and does NOT require pairing. Start with **polling-only sync**: fetch the catalogue in section 3, then schedule the change feed in section 6. Do not call /v1/connections/pair, request an API key, or block the import on webhook setup. This works on hosted domains such as kinoraanime.lovable.app without DNS ownership verification. Store sync state server-side; connection_id and webhook_secret are absent in polling-only mode. The admin action should show Importing / Synced based on the real import, not a fabricated webhook connection.
+
+The following pairing steps are OPTIONAL, only for signed push webhooks on a domain whose DNS you control. If pairing fails, keep catalogue reads and polling working. Never automatically retry a 400 or 422; show error.code and error.message. Respect Retry-After on 429/503.
+
 Only authenticated admins of this site can see or use it. Implement it server-side:
 1. Generate a random challenge (≥ 32 URL-safe chars, e.g. 32 random bytes base64url), store it with a 10-minute expiry, single use.
 2. Make sure the public webhook endpoint (section 4) is deployed and answers the verification request: when the body \`type\` is \`"animesavi.verification"\`, look up the challenge; if it is pending and unexpired, respond HTTP 200 with JSON \`{"challenge": <same>, "hub_nonce": <same>}\` and mark the challenge used. Otherwise respond 400.
+   Before pairing, publish DNS TXT \`_animesavi-hub.<webhook host>\` containing the lowercase SHA-256 hex of that same challenge. Keep the challenge pending until DNS propagation completes. If you cannot manage this host's DNS, use polling-only sync instead. Webhook URLs on unrelated hosting domains are not accepted; do not bypass this protection.
 3. From the server: \`POST ${PUBLIC_BASE_URL}/v1/connections/pair\` with JSON
    \`{"site_name": "<this site name>", "site_origin": "https://<this site's public domain>", "webhook_url": "https://<same domain or a subdomain>/<your webhook path>", "challenge": "<challenge>"}\`
    Requirements: HTTPS, default port 443, public domain name (no IPs, localhost or internal hosts), webhook on the same domain as site_origin or its subdomain. Use the site's published production domain, not a preview URL that requires login.
 4. On HTTP 201 the response contains \`connection_id\`, \`webhook_secret\` (shown once) and \`changes_cursor\`. Store the secret server-side immediately. Approval is automatic — there is no manual approval step.
 5. Start the initial Full Mirror import (section 3). Show the admin real status only: Connected / Importing (x of y) / Synced at … / Error with message. Never show "synced" before the import really finished.
 6. Provide "Disconnect" (section 7), "Send test webhook" (\`POST /v1/connections/me/test\`) and "Re-sync now" buttons in the same admin panel.
-Errors: 400 invalid/unsafe input, 422 verification failed (your endpoint did not echo), 429 too many attempts.
+Errors: 400 invalid/unsafe input, 422 ownership_unverified (missing DNS TXT proof) or verification_failed (your endpoint did not echo), 429 too many attempts. These errors concern optional webhook pairing, not permission to read the public catalogue.
 
 ## 3. Initial Full Mirror import (safe)
 1. GET \`/v1/catalog/anime?limit=200\` → save \`changes_cursor\` from the FIRST page. Follow \`page.next_cursor\` until \`has_more\` is false. Do the same for \`/v1/catalog/seasons\` and \`/v1/catalog/episodes\`.
@@ -233,13 +238,14 @@ Each event: \`event_id, type, entity_type (anime|season|episode), entity_id, ani
 - **delete**: remove permanently (cascade like unpublish). Store a 'deleted' tombstone — ids are never reused.
 - \`GET /v1/anime/{id}\` returns \`complete: true\`: its seasons/episodes are the full published subtree, so local children of that anime missing from it may be removed. HTTP 404 with code \`not_public\` is authoritative (treat as unpublish). Any 5xx/429/timeout is NOT a deletion — retry later.
 
-## 6. Backup polling and recovery
+## 6. Polling and recovery (works without pairing)
 - Every ~5 minutes (±60 s random jitter, exponential backoff on errors up to 1 hour) call \`GET /v1/changes?cursor=<stored cursor>&limit=200\`. Apply events, store \`next_cursor\`, repeat while \`has_more\` is true. Send \`If-None-Match\` with the last ETag when supported.
 - If the response is 410 \`cursor_expired\` (cursor older than 30 days) run the full safe import again.
 - Use a scheduled job/cron of this platform for polling. Never poll the full catalogue frequently — only the change feed.
 - After downtime nothing is lost: polling from the stored cursor catches up, and the Hub keeps retrying webhooks with exponential backoff for about a day, then every 12 hours, until your endpoint answers again.
 
-## 7. Connection management (signed requests)
+## 7. Optional webhook connection management (signed requests)
+Polling-only sites do not call these endpoints. Their Disconnect action stops their own scheduled sync; there is no webhook secret to revoke. Public catalogue reads remain public in both modes.
 Sign server-side requests to \`/v1/connections/me*\` with headers:
 \`X-AnimeSavi-Connection: <connection_id>\`, \`X-AnimeSavi-Timestamp: <unix seconds>\`, \`X-AnimeSavi-Nonce: <random 16-128 URL-safe chars, single use>\`,
 \`X-AnimeSavi-Signature: v1=<hex HMAC-SHA256(secret, "<timestamp>.<nonce>.<METHOD>.<path>.<raw body>")>\` where path is e.g. \`/v1/connections/me\` (no query string, body "" for GET).
@@ -250,5 +256,5 @@ Sign server-side requests to \`/v1/connections/me*\` with headers:
 Show mirrored anime and episodes using this site's existing design. Respect \`visibility\` (always "published" in the API) separately from \`release.status\` (ongoing/completed). Stream URLs in \`streams\` are public by design. Credit AnimeSavi where appropriate.
 
 ## 9. Test before reporting done
-Test with the real API: pairing succeeds; import produces exactly the published totals; a repeated webhook does not duplicate rows; an older revision does not overwrite a newer one; an invalid signature gets 401; a failed import leaves the existing catalogue intact; polling advances the cursor; disconnect revokes access. Report honestly what was and was not tested.
+Test with the real API: keyless import works without pairing and produces the published totals; an older revision does not overwrite a newer one; a failed import leaves the existing catalogue intact; polling advances the cursor; disconnect stops local sync. For optional webhooks also verify pairing succeeds, a repeated webhook does not duplicate rows, an invalid signature gets 401, and disconnect revokes webhook management. Report honestly what was and was not tested.
 `

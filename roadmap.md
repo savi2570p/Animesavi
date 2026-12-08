@@ -1,3 +1,9 @@
+## Dec 8 KinoraAnime API connection
+- [x] Confirm keyless catalogue reads and identify rejected pairing requests
+- [x] Correct setup prompt to allow import and polling without optional webhook pairing; preserve ownership verification
+- [x] Review supplied troubleshooting screenshot and verify all three catalogue endpoints plus change feed from KinoraAnime's actual browser origin
+- [ ] Update KinoraAnime's own connect/import handler to use polling-only sync: its project is not accessible from this workspace; screenshot contains no raw rejection code
+
 ## Dec 8 Global Chat
 - [x] Add a members-only Global Chat page linked from Account in the existing plain style
 - [x] Add live messages, profiles, validation, sending and own/admin moderation

@@ -126,6 +126,8 @@ export default function Developers() {
           </Section>
 
           <Section id="connect" icon={PlugZap} title="One-click connection protocol">
+            <p><b className="text-foreground">Start without pairing:</b> import the public catalogue, save the first page’s <code>changes_cursor</code>, then poll <code>/v1/changes</code> every five minutes. No key, login, webhook or DNS record is needed to read. This is the simplest option for Lovable-hosted sites.</p>
+            <p>The steps below are optional for signed push webhooks. A <code>422 ownership_unverified</code> or <code>verification_failed</code> applies only to pairing: display the error, stop retrying it, and keep the import and change-feed sync available.</p>
             <ol className="list-decimal pl-5 space-y-1">
               <li>An admin of the receiving site clicks <b className="text-foreground">Connect AnimeSavi</b> in that site's own admin panel.</li>
               <li>Its server creates a single-use challenge (≥ 32 random URL-safe characters, 10-minute expiry).</li>
