@@ -52,5 +52,5 @@
 - SeasonCards, PlayerSpinner; comments sort in memory.
 - Embed players: shared EmbedChrome UI + useEmbedHotkeys; playback/access per player.
 - Schedule sch2 UI is presentation-only over existing timezone/rollover math.
-- Winter theme: html.winter-mode token overrides, gated by winterTheme.ts.
+- Winter: html.winter-mode tokens; snow page allowlist; caps keep overflow/position.
 - /chat-history: RequireAdmin, URL-paged.

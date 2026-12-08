@@ -15,8 +15,9 @@ export function WinterToggle() {
     if (loading !== null) return;
     const next = !on;
     setLoading(next);
-    timers.current.push(window.setTimeout(() => { setOn(next); saveWinterTheme(next); }, 700));
-    timers.current.push(window.setTimeout(() => setLoading(null), 1300));
+    // Swap the theme as soon as the veil covers the page, then lift the veil.
+    timers.current.push(window.setTimeout(() => { setOn(next); saveWinterTheme(next); }, 170));
+    timers.current.push(window.setTimeout(() => { timers.current = []; setLoading(null); }, 720));
   };
   return (
     <>

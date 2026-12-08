@@ -10,6 +10,7 @@ import "@fontsource/plus-jakarta-sans/500.css";
 import "@fontsource/plus-jakarta-sans/600.css";
 import "@fontsource/plus-jakarta-sans/700.css";
 import { installIframeSandboxGuard } from "./lib/iframeSandboxGuard";
+import { applyWinterTheme, readWinterTheme } from './lib/winterTheme';
 import { initPerfTier } from "./lib/performance/deviceTier";
 import { supabase } from './integrations/supabase/client';
 import { installMatureContentFilter } from './lib/matureContentFilter';
@@ -26,6 +27,9 @@ const initTheme = () => {
 };
 
 initTheme();
+
+// Restore the saved Winter Mode before first paint so a refresh never flashes the normal theme.
+applyWinterTheme(readWinterTheme());
 
 // Resolve the device performance tier before first paint so CSS can drop
 // expensive effects on low-end hardware without a visual flash.

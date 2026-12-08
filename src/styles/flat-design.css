@@ -1256,16 +1256,15 @@ html.winter-mode body {
     radial-gradient(1200px 500px at 50% -200px, hsl(200 80% 60% / .12), transparent 70%);
 }
 /* Snow caps on buttons */
-html.winter-mode button:not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not(.winter-toggle):not([data-radix-collection-item]),
-html.winter-mode a.inline-flex[class*="rounded"] { position: relative; overflow: visible; }
+/* Only unpositioned controls are made relative, and overflow is left alone, so the caps never move or unclip anything. */
+html.winter-mode button.inline-flex:not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not(.winter-toggle):not([class*="absolute"]):not([class*="fixed"]):not([class*="sticky"]),
+html.winter-mode a.inline-flex[class*="rounded"]:not([class*="absolute"]):not([class*="fixed"]):not([class*="sticky"]) { position: relative; }
 html.winter-mode button.inline-flex:not([role="switch"]):not([role="checkbox"]):not(.winter-toggle)::before,
 html.winter-mode .home-hero-cta.is-primary::before,
 html.winter-mode a.inline-flex[class*="h-10"]::before,
 html.winter-mode a.inline-flex[class*="h-11"]::before {
   content: ""; position: absolute; left: -1px; right: -1px; top: -7px; height: 14px; pointer-events: none; z-index: 2;
   background: var(--winter-snow-cap) center top / 100% 100% no-repeat;
-  filter: drop-shadow(0 1px 1.5px hsl(205 60% 40% / .35));
-  transition: transform .4s cubic-bezier(.22,.9,.3,1);
 }
 html.winter-mode .home-hero-cta.is-primary { position: relative; overflow: visible; }
 html.winter-mode button.inline-flex[class*="h-7"]::before,
@@ -1296,7 +1295,8 @@ html.winter-mode .poster-card-img { transition: filter .9s cubic-bezier(.22,.9,.
 }
 
 /* Winter theme transition loader */
-.winter-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: hsl(210 40% 6% / .82); color: #e6f4ff; animation: winterFade .25s ease-out; }
+.winter-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: hsl(210 40% 6% / .94); color: #e6f4ff; animation: winterVeil .72s ease-in-out both; will-change: opacity; }
+@keyframes winterVeil { 0% { opacity: 0; } 22% { opacity: 1; } 68% { opacity: 1; } 100% { opacity: 0; } }
 .winter-loader-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 0 24px; }
 .winter-loader-flake { width: 44px; height: 44px; color: #cfeaff; animation: winterSpin 1.6s linear infinite; filter: drop-shadow(0 0 10px hsl(200 90% 75% / .6)); }
 .winter-loader-title { font-size: 1.05rem; font-weight: 600; letter-spacing: .02em; }
@@ -1307,20 +1307,34 @@ html.winter-mode .poster-card-img { transition: filter .9s cubic-bezier(.22,.9,.
 
 html.winter-mode { --winter-snow-cap: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='.55' stop-color='%23eef7ff'/><stop offset='1' stop-color='%23b9dcf5'/></linearGradient></defs><path fill='url(%23g)' d='M0 14 C8 6 16 4 26 8 C34 2 46 1 56 7 C66 3 74 2 84 8 C94 1 108 0 118 7 C128 3 138 3 146 8 C156 2 170 1 180 7 C188 4 196 6 200 12 L200 15 C196 15 194 19 192 21 C190 18 188 15 184 15 C176 15 172 17 170 22 C168 17 164 15 156 15 L120 15 C116 15 114 19 112 23 C110 18 106 15 100 15 L64 15 C60 15 58 18 56 21 C54 17 50 15 44 15 L20 15 C16 15 14 18 12 20 C10 16 6 15 0 15 Z'/><path fill='%23ffffff' opacity='.9' d='M10 9 C30 4 50 5 70 8 C90 4 120 3 150 7 C170 4 185 6 195 9' stroke='%23ffffff' stroke-width='1.4' fill-opacity='0'/></svg>"); }
 /* Snow wrapping round icon buttons */
-html.winter-mode button[class*="rounded-full"]:not([role="switch"]):not(.winter-toggle) { position: relative; overflow: visible; }
+html.winter-mode button[class*="rounded-full"]:not([role="switch"]):not(.winter-toggle):not([class*="absolute"]):not([class*="fixed"]):not([class*="sticky"]) { position: relative; }
 html.winter-mode button[class*="rounded-full"]:not([role="switch"]):not(.winter-toggle)::before {
   display: block !important; content: ""; position: absolute; inset: -2px; height: auto; left: -2px; right: -2px; top: -3px;
   border-radius: 50%; border: 3.5px solid #f4faff; border-bottom-color: transparent; border-left-width: 3px; border-right-width: 3px;
   background: radial-gradient(circle at 28% 6%, #fff 2.5px, transparent 3px), radial-gradient(circle at 70% 4%, #fff 2.5px, transparent 3px);
-  filter: drop-shadow(0 1px 1px hsl(205 60% 40% / .4)); pointer-events: none; z-index: 2;
+  pointer-events: none; z-index: 2;
 }
 /* Snow caps on Platforms and Clones tiles */
 html.winter-mode .catalogue-channel-tile { position: relative; overflow: visible; }
 html.winter-mode .catalogue-channel-tile::before {
   content: ""; position: absolute; left: -4px; right: -4px; top: -10px; height: 18px; z-index: 3; pointer-events: none;
-  background: var(--winter-snow-cap) center top / 100% 100% no-repeat; filter: drop-shadow(0 1px 2px hsl(205 60% 40% / .4));
+  background: var(--winter-snow-cap) center top / 100% 100% no-repeat;
 }
-.winter-snowfall { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
+/* Snow resting on anime cards and hanging from the navbar edge (decorative, no size change) */
+html.winter-mode .poster-card-art::before {
+  content: ""; position: absolute; left: -2px; right: -2px; top: -5px; height: 13px; z-index: 4; pointer-events: none;
+  background: var(--winter-snow-cap) center top / 100% 100% no-repeat;
+}
+html.winter-mode header.nav-v6 > div.relative::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 11px; margin-top: -5px; z-index: 1; pointer-events: none;
+  background: var(--winter-snow-cap) left top / 220px 100% repeat-x; opacity: .92;
+}
+/* Weaker devices keep the frost fade but skip the costly image filter and reveal animation */
+html.perf-low.winter-mode .poster-card-art::after { clip-path: none; transition: opacity .4s ease-out; }
+html.perf-low.winter-mode .poster-card-img { transition: none; }
+@media (hover: hover) { html.perf-low.winter-mode .poster-card:hover .poster-card-img { filter: none; transform: none; } }
+/* Single snowfall layer: never takes clicks, scrolls or touches, and is isolated from page layout */
+.winter-snowfall { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; touch-action: none; user-select: none; z-index: 60; contain: strict; transform: translateZ(0); }
 
 /* Preferences page (reference layout): plain section titles, two-column toggle grid */
 .settings-v6 .account-v4-section { background: transparent; border: 0; border-bottom: 1px solid hsl(var(--border)); border-radius: 0; box-shadow: none; padding: 1.5rem 0; }
