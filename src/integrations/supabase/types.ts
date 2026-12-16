@@ -1150,6 +1150,22 @@ export type Database = {
         }
         Relationships: []
       }
+      push_runtime: {
+        Row: {
+          id: number
+          webhook_secret: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          webhook_secret?: string
+        }
+        Update: {
+          id?: number
+          webhook_secret?: string
+        }
+        Relationships: []
+      }
       push_subscriptions: {
         Row: {
           auth: string
@@ -3028,6 +3044,7 @@ export type Database = {
           next_season_number: number
         }[]
       }
+      pin_session_ok: { Args: Record<PropertyKey, never>; Returns: boolean }
       recover_stuck_conversions: {
         Args: { _stale_minutes?: number }
         Returns: {

@@ -176,6 +176,13 @@
       "when": 1796690891214,
       "tag": "0024_create_global_chat_messages",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797465249453,
+      "tag": "0025_security_hardening_selected_findings",
+      "breakpoints": true
     }
   ]
 }

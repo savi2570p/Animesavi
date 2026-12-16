@@ -14,7 +14,9 @@ import { applyWinterTheme, readWinterTheme } from './lib/winterTheme';
 import { initPerfTier } from "./lib/performance/deviceTier";
 import { supabase } from './integrations/supabase/client';
 import { installMatureContentFilter } from './lib/matureContentFilter';
+import { installPinSessionHeader } from './lib/pinLock';
 
+installPinSessionHeader(supabase);
 installMatureContentFilter(supabase);
 
 

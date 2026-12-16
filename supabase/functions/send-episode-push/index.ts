@@ -7,6 +7,7 @@
 
 // @ts-ignore - npm specifier resolved at runtime
 import webpush from 'npm:web-push@3.6.7';
+import { isAllowedPushEndpoint } from '../_shared/pushEndpoint.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 
 const corsHeaders = {
@@ -26,7 +27,6 @@ const VAPID_SUBJECT = normalizeSubject(RAW_SUBJECT);
 
 try {
   webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC, VAPID_PRIVATE);
-  console.log('[send-episode-push] VAPID ready with subject', VAPID_SUBJECT);
 } catch (e) {
   console.error('[send-episode-push] VAPID init failed:', e);
 }
@@ -37,15 +37,20 @@ const supabase = createClient(
   { auth: { persistSession: false } }
 );
 
-// Shared secret the DB trigger sends. Public callers without it are rejected.
-const WEBHOOK_SECRET = Deno.env.get('WEBHOOK_SECRET') || '';
+// Shared secret the DB trigger sends. It lives only in a private database row
+// (never in code or migrations); public callers without it are rejected.
+async function loadWebhookSecret(): Promise<string> {
+  const { data } = await supabase.from('push_runtime').select('webhook_secret').eq('id', 1).maybeSingle();
+  return typeof data?.webhook_secret === 'string' ? data.webhook_secret : '';
+}
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: { ...corsHeaders, 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-webhook-secret' } });
 
   // Reject any caller that isn't the DB trigger.
   const provided = req.headers.get('x-webhook-secret');
-  if (!WEBHOOK_SECRET || provided !== WEBHOOK_SECRET) {
+  const WEBHOOK_SECRET = provided ? await loadWebhookSecret() : '';
+  if (!WEBHOOK_SECRET || WEBHOOK_SECRET.length < 32 || provided !== WEBHOOK_SECRET) {
     console.log('[send-episode-push] unauthorized call', { hasHeader: !!provided });
     return new Response(JSON.stringify({ error: 'unauthorized' }), {
       status: 401,
@@ -138,6 +143,11 @@ Deno.serve(async (req) => {
           url: link,
           tag: `episode-${episode_id}`,
         });
+        if (!isAllowedPushEndpoint(s.endpoint)) {
+          failed++;
+          await supabase.from('push_subscriptions').delete().eq('id', s.id);
+          continue;
+        }
         try {
           await webpush.sendNotification(
             { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },

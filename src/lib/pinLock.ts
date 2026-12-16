@@ -164,3 +164,21 @@ export function lockNow() {
   window.dispatchEvent(new Event('pinlock:changed'));
   if (accessToken) void pinRequest({ action: 'revoke', access_token: accessToken }).catch(() => undefined);
 }
+
+/**
+ * Sends this device's PIN session with every database request, so the server can
+ * refuse PIN-protected data (watch history) to a device that has not entered the PIN.
+ */
+export function installPinSessionHeader(client: unknown): void {
+  const rest = (client as { rest?: { fetch?: typeof fetch; __pinHeader?: boolean } } | null)?.rest;
+  if (!rest || rest.__pinHeader) return;
+  const base: typeof fetch = rest.fetch ?? ((input, init) => fetch(input, init));
+  rest.fetch = (input, init) => {
+    const token = getPinSessionToken();
+    if (!token) return base(input, init);
+    const headers = new Headers(init?.headers as HeadersInit | undefined);
+    headers.set('x-pin-session', token);
+    return base(input, { ...init, headers });
+  };
+  rest.__pinHeader = true;
+}

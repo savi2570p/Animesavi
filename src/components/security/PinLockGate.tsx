@@ -104,10 +104,9 @@ export function PinLockGate() {
           setSuccess(true);
           setError(false);
           setTimeout(() => {
-            setNeedsPin(false);
-            setEntered('');
-            setSuccess(false);
-            setAttempts(0);
+            // Protected data requested while locked came back empty, so start
+            // fresh now that this device holds a PIN session.
+            window.location.reload();
           }, 260);
         } else {
           vibrate([40, 60, 40]);

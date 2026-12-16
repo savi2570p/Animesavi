@@ -55,7 +55,9 @@ Deno.serve(async (req) => {
 
     const { data: roles } = await admin.from('user_roles').select('role').eq('user_id', user.id);
     const isAdmin = (roles ?? []).some((r: { role: string }) => r.role === 'admin' || r.role === 'moderator');
-    const isOwner = anime?.uploader_id === user.id;
+    // Ownership only counts while the account still holds the uploader role.
+    const isUploader = (roles ?? []).some((r: { role: string }) => r.role === 'uploader');
+    const isOwner = isUploader && anime?.uploader_id === user.id;
     if (!isAdmin && !isOwner) return json({ error: 'You do not have permission to manage this embed.' }, 403);
 
     // --- Playback source ----------------------------------------------------
