@@ -51,7 +51,7 @@ export default function TokenVerify() {
       setDurationHours(hours);
       setExpiresAt(expiry);
       setStatus('success');
-      setTimeout(() => navigate('/'), 3500);
+      setTimeout(() => navigate('/'), 1500);
     } catch {
       setStatus('error');
       setErrorMsg('Verification failed. Please try again.');
