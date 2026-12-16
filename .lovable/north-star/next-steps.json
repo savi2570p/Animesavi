@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "run_id": "01a2807e-1589-744d-8de3-b93c260d08af",
+  "refreshed_at": "2026-12-16T20:18:43.601892077Z",
+  "nudged_at": "2026-12-16T20:09:20.066Z",
+  "period": "9 to 16 December 2026",
+  "window": {
+    "from": "2026-12-09",
+    "to": "2026-12-16",
+    "visits": 22978
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "sign-in-from-unlock-popup",
+      "lane": "required",
+      "title": "Let signed-out visitors sign in from the unlock popup",
+      "status": "open",
+      "why": "2655 of 5854 visits on episode pages tapped \"I've Got My Token\", and 101 of them ever opened the sign-in page.",
+      "problem": "Signed-out viewers can't unlock an episode from its unlock popup",
+      "cause": "Tapping \"I've Got My Token\" while signed out shows only a \"Please sign in first\" note with no way to sign in, so the episode stays locked.",
+      "kind": "change",
+      "target": {
+        "metric": "Total hours of episodes watched each day",
+        "window_days": 14
+      },
+      "cta": "Add sign-in to unlock popup",
+      "change": "Send signed-out visitors to sign in, then back to the same episode, so their token can unlock it.",
+      "message": "On the episode page, the \"Unlock the Full Experience\" popup's \"I've Got My Token\" button only shows \"Please sign in first\" to signed-out visitors, with no way to sign in. 2655 of 5854 episode-page visits tapped it last week and only 101 reached the sign-in page. Please add a sign-in button to the popup and make \"I've Got My Token\" take signed-out visitors to sign in and then straight back to the same episode. This is step sign-in-from-unlock-popup in .lovable/north-star/next-steps.json.",
+      "journey_step": "Opened an episode",
+      "context": "Week of 9 to 16 Dec 2026: 5854 visits opened an episode page; 4002 of them tapped a control of the unlock popup (\"Unlock the Full Experience\"); 2655 tapped \"I've Got My Token\" (12783 taps in all); of those 2655, 101 opened the sign-in page and 67 opened a verify or unlock page. The popup's check needs a signed-in account; signed-out visitors get only a toast. The burst check found no automated visits among the 22978 visits of 9 to 16 Dec 2026, so none are left out."
+    },
+    {
+      "id": "first-episode-before-token",
+      "lane": "drop-off",
+      "title": "Let new visitors watch an episode before asking for a token",
+      "status": "open",
+      "why": "4002 of 5854 visits on episode pages tapped the unlock popup, and 1813 of them tapped \"Back to Home\".",
+      "problem": "Episode visitors meet the unlock popup before the episode plays",
+      "cause": "The \"Unlock the Full Experience\" popup says the token expired and takes the player's place even on a first visit, so viewers must leave for Telegram to watch.",
+      "kind": "feature",
+      "target": {
+        "metric": "Total hours of episodes watched each day",
+        "window_days": 14
+      },
+      "cta": "Let new viewers watch first",
+      "change": "Show the player for a visitor's first episode, then the popup, so newcomers see the show play.",
+      "message": "Most visitors who open an episode get the \"Unlock the Full Experience\" popup instead of the player: 4002 of 5854 episode-page visits tapped it last week and 1813 tapped \"Back to Home\". Please let new visitors watch before the popup appears. Ask me how many free episodes or minutes a visitor should get before it shows. This is step first-episode-before-token in .lovable/north-star/next-steps.json.",
+      "journey_step": "Opened an episode",
+      "context": "Week of 9 to 16 Dec 2026: 5854 visits opened an episode page; 4002 tapped a control of the unlock popup: 2655 \"I've Got My Token\", 1947 \"Get Token Now\" (Telegram), 1813 \"Back to Home\", 851 the how-to link. Only 134 episode-page visits went through a verify or unlock page. The popup copy says the token expired even for first-time visitors. The burst check found no automated visits among the 22978 visits of 9 to 16 Dec 2026, so none are left out."
+    },
+    {
+      "id": "faster-welcome-page",
+      "lane": "speed",
+      "title": "Make the welcome and home pages load faster",
+      "status": "open",
+      "why": "2181 of 4139 phone loads of the welcome page took more than 4 seconds to show their main content.",
+      "problem": "First-time visitors wait on the welcome page before it shows",
+      "cause": "On phones and computers the welcome page's top section takes about 6 seconds to appear, so new visitors wait before they can search or tap \"Watch now\".",
+      "kind": "change",
+      "cta": "Speed up the welcome page",
+      "change": "Show the top section and posters first on the welcome and home pages, so visitors can tap sooner.",
+      "message": "The welcome page is slow: 2181 of 4139 phone loads took more than 4 seconds to show their main content last week, and the home page is slow on computers too. First-time visitors who open the home page are sent to the welcome page, so this is the first thing new fans see. Please make the welcome page and the home page show their top section faster. This is step faster-welcome-page in .lovable/north-star/next-steps.json.",
+      "journey_step": "Arrived",
+      "context": "Page speed, week to 16 Dec 2026: welcome page on phones, largest content p75 6020 ms over 4139 readings, 2181 poor, marked slow; on computers p75 5950 ms over 728 readings, marked slow. Home page on computers p75 4494 ms over 1419 readings, marked slow. 8230 visits were sent from the home page to the welcome page on their first visit. The burst check found no automated visits among the 22978 visits of 9 to 16 Dec 2026, so none are left out."
+    },
+    {
+      "id": "continue-watching-for-guests",
+      "lane": "polish",
+      "title": "Show Continue Watching to visitors who aren't signed in",
+      "status": "open",
+      "why": "3603 of 6897 visits that opened the home page straight away viewed no other page.",
+      "problem": "Returning viewers without an account can't resume from the home page",
+      "cause": "The Continue Watching row shows only after signing in, so viewers who watched without an account find no way back to their episode.",
+      "kind": "feature",
+      "target": {
+        "metric": "Total hours of episodes watched each day",
+        "window_days": 14
+      },
+      "cta": "Let guests resume episodes",
+      "change": "Fill Continue Watching from episodes played on this device, so guests resume in one tap.",
+      "message": "The home page's Continue Watching row appears only for signed-in viewers, though the episode page already remembers where guests paused on their device. 3603 of 6897 visits that opened the home page straight away viewed no other page last week. Please show a Continue Watching row to visitors who aren't signed in, built from the episodes they played on this device. This is step continue-watching-for-guests in .lovable/north-star/next-steps.json.",
+      "journey_step": "Opened the home page",
+      "context": "Week of 9 to 16 Dec 2026: 6897 visits opened the home page without being sent to the welcome page (returning visitors on that device); 3603 of them viewed no other page. Only 344 visits opened the sign-in page all week. The episode page already keeps a per-episode resume position on the device for guests. The burst check found no automated visits among the 22978 visits of 9 to 16 Dec 2026, so none are left out."
+    },
+    {
+      "id": "count-watch-time",
+      "lane": "measurement",
+      "title": "Count the minutes of each episode watched",
+      "status": "open",
+      "problem": "You can't see how many hours of episodes are watched each day",
+      "cause": "The app saves where signed-in viewers paused, not how long anyone watched, and nothing is kept for viewers without an account.",
+      "kind": "instrumentation",
+      "target": {
+        "metric": "Total hours of episodes watched each day",
+        "window_days": 14
+      },
+      "cta": "Count minutes watched",
+      "change": "Record time played on each episode page for every viewer, so daily hours watched show up.",
+      "message": "I can't see my main number, hours of episodes watched each day: the app only saves where signed-in viewers paused. Please count how long each episode actually plays for every viewer, signed in or not, so daily hours watched can be added up. This is step count-watch-time in .lovable/north-star/next-steps.json.",
+      "context": "No named app events were recorded in the 7 days to 16 Dec 2026. 5854 visits opened an episode page that week; the saved watch progress covers signed-in viewers only (344 visits opened the sign-in page). Use the user-app-events-instrumentation skill. The burst check found no automated visits among the 22978 visits of 9 to 16 Dec 2026, so none are left out."
+    }
+  ]
+}
