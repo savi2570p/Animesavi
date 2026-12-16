@@ -1,4 +1,5 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { signInUrlFor } from '@/lib/authReturn';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import {
@@ -57,6 +58,8 @@ export function Header() {
   const { user, isUploader, isAdmin, signOut } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  // Signing in from the header returns the visitor to the page they were on.
+  const signInUrl = signInUrlFor(location.pathname + location.search);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -268,7 +271,7 @@ export function Header() {
     {
       label: 'MORE',
       items: [
-        ...(!user ? [{ to: '/auth', label: 'Sign In', icon: LogIn }] : []),
+        ...(!user ? [{ to: signInUrl, label: 'Sign In', icon: LogIn }] : []),
         { label: 'Watch Party', icon: Users, onClick: () => closeMenuThen(() => setViewPartiesOpen(true)) },
         ...(user && !hasPremium ? [{ label: 'Get Premium', icon: Crown, onClick: () => closeMenuThen(() => window.open('https://t.me/getunlocktoken', '_blank', 'noopener')) }] : []),
         { label: 'Verify Token', icon: BadgeCheck, onClick: () => closeMenuThen(() => setVerifyOpen(true)) },
@@ -504,10 +507,10 @@ export function Header() {
           {!user && (
             <div className="flex items-center gap-1 sm:gap-2">
               <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex text-sm px-3">
-                <Link to="/auth">Sign In</Link>
+                <Link to={signInUrl}>Sign In</Link>
               </Button>
               <Button asChild size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs sm:text-sm px-2 sm:px-4 h-7 sm:h-9">
-                <Link to="/auth">
+                <Link to={signInUrl}>
                   <span className="hidden xs:inline">Get Started</span>
                   <span className="xs:hidden">Sign In</span>
                 </Link>

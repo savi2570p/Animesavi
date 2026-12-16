@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { promptSignIn } from '@/lib/signInPrompt';
 import { Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -233,7 +234,7 @@ export function useWatchLater(episodeId: string) {
 
   const toggleWatchLater = async () => {
     if (!user) {
-      toast.error('Please sign in to save episodes');
+      promptSignIn('Please sign in to save episodes');
       return;
     }
 

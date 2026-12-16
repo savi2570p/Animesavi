@@ -1,4 +1,5 @@
 import { useEffect, useCallback, useState, useRef } from 'react';
+import { promptSignIn } from '@/lib/signInPrompt';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
@@ -130,7 +131,7 @@ export function usePushNotifications() {
       return false;
     }
     if (!user) {
-      toast.error('Please sign in to enable notifications');
+      promptSignIn('Please sign in to enable notifications');
       return false;
     }
 

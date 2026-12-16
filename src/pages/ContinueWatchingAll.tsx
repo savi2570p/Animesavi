@@ -1,4 +1,5 @@
 import { ResumeArtwork } from '@/components/anime/ResumeArtwork';
+import { signInUrlHere } from '@/lib/authReturn';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -30,7 +31,7 @@ export default function ContinueWatchingAll() {
   const [tab, setTab] = useState<Tab>('in-progress');
 
   useEffect(() => {
-    if (!user) { nav('/auth'); return; }
+    if (!user) { nav(signInUrlHere()); return; }
     (async () => {
       const { data } = await supabase
         .from('watch_history')

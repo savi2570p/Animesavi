@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { signInUrlHere } from '@/lib/authReturn';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -127,7 +128,7 @@ export default function Settings() {
   // Redirect to auth if not logged in
   useEffect(() => {
     if (!user) {
-      navigate('/auth');
+      navigate(signInUrlHere());
     }
   }, [user, navigate]);
 

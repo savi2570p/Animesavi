@@ -1,4 +1,5 @@
 import { StreamServersPicker } from '@/components/upload/StreamServersPicker';
+import { signInUrlHere } from '@/lib/authReturn';
 import { SubEpisodesManager } from '@/components/upload/SubEpisodesManager';
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -122,7 +123,7 @@ export default function UploadAnimeEdit() {
     if (!isAuthReady) return;
 
     if (!user) {
-      navigate('/auth');
+      navigate(signInUrlHere());
       return;
     }
     if (!canEnterUploadEditor(!!user, isAdmin, isUploader)) {

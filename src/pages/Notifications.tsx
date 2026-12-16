@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { signInUrlHere } from '@/lib/authReturn';
 import { Link } from 'react-router-dom';
 import { Bell, Trash2, Heart, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -35,7 +36,7 @@ export default function Notifications() {
         <div className="py-16 text-center">
           <Bell className="h-10 w-10 mx-auto mb-3 text-muted-foreground/50" />
           <p className="font-semibold">Sign in to see your notifications</p>
-          <Button asChild size="sm" className="mt-4"><Link to="/auth">Sign In</Link></Button>
+          <Button asChild size="sm" className="mt-4"><Link to={signInUrlHere()}>Sign In</Link></Button>
         </div>
       ) : isLoading ? (
         <div className="divide-y divide-border">

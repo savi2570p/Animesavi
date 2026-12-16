@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { signInUrlHere } from '@/lib/authReturn';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
@@ -75,6 +77,7 @@ export function ReleaseReminderSettings() {
           <CardDescription>
             Sign in to set up release reminders for your favorite anime.
           </CardDescription>
+          <Button asChild variant="outline" size="sm" className="mt-2 w-fit"><Link to={signInUrlHere()}>Sign In</Link></Button>
         </CardHeader>
       </Card>
     );

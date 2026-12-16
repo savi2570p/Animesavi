@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { promptSignIn } from '@/lib/signInPrompt';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -102,7 +103,7 @@ export function WatchParty({ episodeId, videoRef, animeTitle, episodeNumber, sea
   // Create a new watch party with database
   const createParty = useCallback(async () => {
     if (!user) {
-      toast.error('Please sign in to create a watch party');
+      promptSignIn('Please sign in to create a watch party');
       return;
     }
 
@@ -172,7 +173,7 @@ export function WatchParty({ episodeId, videoRef, animeTitle, episodeNumber, sea
   // Join an existing party
   const joinParty = useCallback(async () => {
     if (!user) {
-      toast.error('Please sign in to join a watch party');
+      promptSignIn('Please sign in to join a watch party');
       return;
     }
 
@@ -1071,7 +1072,7 @@ function useJoinPartyByCode(onJoined: () => void) {
 
   const handleJoin = async () => {
     if (!user) {
-      toast.error('Please sign in to join a watch party');
+      promptSignIn('Please sign in to join a watch party');
       return;
     }
     if (!joinCode || joinCode.length !== 6) {

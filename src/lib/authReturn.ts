@@ -38,3 +38,8 @@ export function takeReturnPath(now: number = Date.now()): string | null {
     return safeReturnPath(path);
   } catch { return null; }
 }
+
+/** Sign-in link that returns to the page the visitor is on right now. */
+export function signInUrlHere(): string {
+  return signInUrlFor(window.location.pathname + window.location.search);
+}

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { signInUrlHere } from '@/lib/authReturn';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -50,7 +51,7 @@ export default function AdminFeaturedLineup() {
 
   useEffect(() => {
     if (isLoading || !isRolesLoaded) return;
-    if (!user) { navigate('/auth'); return; }
+    if (!user) { navigate(signInUrlHere()); return; }
     if (!isAdmin) { toast.error('Admin only'); navigate('/'); return; }
     load();
   }, [user, isAdmin, table, isLoading, isRolesLoaded]);

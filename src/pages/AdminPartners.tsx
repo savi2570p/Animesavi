@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { signInUrlHere } from '@/lib/authReturn';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -29,7 +30,7 @@ export default function AdminPartners() {
   const [q, setQ] = useState('');
 
   useEffect(() => {
-    if (!user) { navigate('/auth'); return; }
+    if (!user) { navigate(signInUrlHere()); return; }
     if (!isAdmin) { toast.error('Admin only'); navigate('/'); return; }
     loadPartners();
     supabase.from('anime').select('id,title,cover_image,updated_at').eq('is_muse', false)

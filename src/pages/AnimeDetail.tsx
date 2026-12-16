@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { promptSignIn } from '@/lib/signInPrompt';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -307,7 +308,7 @@ export default function AnimeDetail() {
 
   const toggleFavorite = async () => {
     if (!user) {
-      toast.error('Please sign in to add favorites');
+      promptSignIn('Please sign in to add favorites');
       return;
     }
 
@@ -343,7 +344,7 @@ export default function AnimeDetail() {
 
   const toggleWatchList = async () => {
     if (!user) {
-      toast.error('Please sign in to use Watch List');
+      promptSignIn('Please sign in to use Watch List');
       return;
     }
     const firstEp = episodes[0];
@@ -386,7 +387,7 @@ export default function AnimeDetail() {
     e.stopPropagation();
     
     if (!user) {
-      toast.error('Please sign in to track your progress');
+      promptSignIn('Please sign in to track your progress');
       return;
     }
 

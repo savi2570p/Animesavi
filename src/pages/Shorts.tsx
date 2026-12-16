@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { promptSignIn } from '@/lib/signInPrompt';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -249,7 +250,7 @@ export default function ShortsPage() {
   }, [goNext, goPrev]);
 
   const toggleLike = async (shortId: string) => {
-    if (!user) { toast.error('Login to like shorts'); return; }
+    if (!user) { promptSignIn('Login to like shorts'); return; }
     const isLiked = likedShorts.has(shortId);
     setLikedShorts(prev => {
       const next = new Set(prev);

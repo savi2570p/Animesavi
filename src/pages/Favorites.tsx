@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { signInUrlHere } from '@/lib/authReturn';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -34,7 +35,7 @@ export default function Favorites() {
 
   useEffect(() => {
     if (!user) {
-      navigate('/auth');
+      navigate(signInUrlHere());
       return;
     }
 

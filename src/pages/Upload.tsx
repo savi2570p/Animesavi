@@ -1,4 +1,5 @@
 import { StreamServersPicker, type StreamKind } from '@/components/upload/StreamServersPicker';
+import { signInUrlHere } from '@/lib/authReturn';
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -161,7 +162,7 @@ function UploadInner() {
     if (!isAuthReady) return;
 
     if (!user) {
-      navigate('/auth');
+      navigate(signInUrlHere());
       return;
     }
 
@@ -259,7 +260,7 @@ function UploadInner() {
 
     if (!user) {
       toast.error('Please sign in first');
-      navigate('/auth');
+      navigate(signInUrlHere());
       return;
     }
 

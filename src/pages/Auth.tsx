@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { rememberReturnPath, safeReturnPath } from '@/lib/authReturn';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { lovable } from '@/integrations/lovable';
@@ -27,7 +27,11 @@ export default function Auth() {
   const { user, signIn, signUp } = useAuth();
   const { toast } = useToast();
   // Page to return to after signing in (e.g. the locked episode the visitor came from).
-  const returnTo = useRef(safeReturnPath(new URLSearchParams(window.location.search).get('next'))).current;
+  const routerLocation = useLocation();
+  const returnTo = useRef(
+    safeReturnPath(new URLSearchParams(window.location.search).get('next')) ??
+    safeReturnPath((routerLocation.state as { from?: string } | null)?.from)
+  ).current;
   const afterAuthPath = returnTo ?? '/';
   
   const [email, setEmail] = useState('');

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { promptSignIn } from '@/lib/signInPrompt';
 import * as tus from 'tus-js-client';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -1186,7 +1187,7 @@ export default function ShadowFlix() {
 
   const handleSubmit = async () => {
     if (!formTitle.trim()) { toast.error('Title is required'); return; }
-    if (!user) { toast.error('You must be logged in'); return; }
+    if (!user) { promptSignIn('You must be logged in'); return; }
     setUploading(true);
     setUploadProgress('Preparing...');
     try {

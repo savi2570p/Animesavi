@@ -1,4 +1,5 @@
 import { usePinLocked } from '@/components/security/PinLockGate';
+import { signInUrlHere } from '@/lib/authReturn';
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -73,7 +74,7 @@ export default function History() {
 
   useEffect(() => {
     if (!user) {
-      navigate('/auth');
+      navigate(signInUrlHere());
       return;
     }
     if (pinLocked) return;

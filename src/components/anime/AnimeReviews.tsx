@@ -1,4 +1,7 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { signInUrlHere } from '@/lib/authReturn';
+import { promptSignIn } from '@/lib/signInPrompt';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -88,7 +91,7 @@ export function AnimeReviews({ animeId }: AnimeReviewsProps) {
 
   const handleSubmitReview = async () => {
     if (!user) {
-      toast.error('Please sign in to leave a review');
+      promptSignIn('Please sign in to leave a review');
       return;
     }
 
@@ -290,6 +293,7 @@ export function AnimeReviews({ animeId }: AnimeReviewsProps) {
         {!user && (
           <div className="text-center py-4 text-muted-foreground">
             <p>Sign in to leave a review</p>
+            <Button asChild variant="outline" size="sm" className="mt-2"><Link to={signInUrlHere()}>Sign In</Link></Button>
           </div>
         )}
 

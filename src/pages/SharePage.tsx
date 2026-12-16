@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { promptSignIn } from '@/lib/signInPrompt';
 import { Link, useParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -70,7 +71,7 @@ export default function SharePage() {
   }, [token, user]);
 
   const toggleLike = async () => {
-    if (!user) { toast.error('Sign in to like'); return; }
+    if (!user) { promptSignIn('Sign in to like'); return; }
     if (!collection) return;
     setBusy(true);
     if (liked) {

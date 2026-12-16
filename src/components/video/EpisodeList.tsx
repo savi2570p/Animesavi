@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
+import { promptSignIn } from '@/lib/signInPrompt';
 import { Link } from 'react-router-dom';
 import { Search, Play, Clock, Link2, ListVideo, X, ArrowDownAZ, ArrowUpAZ } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -78,7 +79,7 @@ export function EpisodeList({ episodes, currentEpisodeId, className, onEpisodeSe
     e.stopPropagation();
 
     if (!user) {
-      toast.error('Please sign in to use Watch Later');
+      promptSignIn('Please sign in to use Watch Later');
       return;
     }
 

@@ -1,4 +1,6 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { signInUrlHere } from '@/lib/authReturn';
+import { promptSignIn } from '@/lib/signInPrompt';
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { bestEffort, withRetry } from '@/lib/backendClient';
@@ -986,7 +988,7 @@ export default function Watch() {
 
   const handleAddComment = async (parentId?: string) => {
     if (!user) {
-      toast.error('Please sign in to comment');
+      promptSignIn('Please sign in to comment');
       return;
     }
 
@@ -1062,7 +1064,7 @@ export default function Watch() {
 
   const handleLikeComment = async (commentId: string, isLike: boolean) => {
     if (!user) {
-      toast.error('Please sign in to like/dislike comments');
+      promptSignIn('Please sign in to like/dislike comments');
       return;
     }
 
@@ -1118,7 +1120,7 @@ export default function Watch() {
 
   const handleReportComment = async (commentId: string) => {
     if (!user) {
-      toast.error('Please sign in to report comments');
+      promptSignIn('Please sign in to report comments');
       return;
     }
 
@@ -1799,7 +1801,7 @@ export default function Watch() {
               <div className="watch-v6-composer text-center">
                 <p className="text-muted-foreground mb-2 text-sm">Sign in to leave a comment</p>
                 <Button asChild variant="outline">
-                  <Link to="/auth">Sign In</Link>
+                  <Link to={signInUrlHere()}>Sign In</Link>
                 </Button>
               </div>
             )}

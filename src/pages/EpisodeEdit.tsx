@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { signInUrlHere } from '@/lib/authReturn';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { canEnterUploadEditor } from '@/lib/uploadEditorAccess';
@@ -93,7 +94,7 @@ export default function EpisodeEdit() {
     if (!isAuthReady) return;
 
     if (!user) {
-      navigate('/auth');
+      navigate(signInUrlHere());
       return;
     }
 
