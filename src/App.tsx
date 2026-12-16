@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { AuthReturnRedirect } from "@/components/AuthReturnRedirect";
 import { RequireAdmin } from "@/components/auth/RequireAdmin";
 import { MiniPlayerProvider } from "@/contexts/MiniPlayerContext";
 import { PopupQueueProvider } from "@/contexts/PopupQueueContext";
@@ -257,6 +258,7 @@ const App = () => (
 
               <RouteBoundary>
               <Suspense fallback={<PageLoader />}>
+                <AuthReturnRedirect />
                 <Routes>
                   <Route path="/auth" element={<Auth />} />
                   <Route path="/reset-password" element={<ResetPassword />} />

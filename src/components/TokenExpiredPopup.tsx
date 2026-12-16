@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Lock, ExternalLink, RefreshCw, Crown, BookOpen, Home } from 'lucide-react';
+import { Lock, ExternalLink, RefreshCw, Crown, BookOpen, Home, LogIn } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
+import { signInUrlFor } from '@/lib/authReturn';
 
 import { Button } from '@/components/ui/button';
 import { TokenPerks } from '@/components/TokenPerks';
@@ -25,6 +27,7 @@ const translations: Record<Language, {
   howTo: string;
   reload: string;
   signInWarn: string;
+  signIn: string;
 }> = {
   en: {
     badge: 'Premium Access Required',
@@ -41,6 +44,7 @@ const translations: Record<Language, {
     howTo: 'How to Get Token',
     reload: "I've Got My Token",
     signInWarn: 'Please sign-in before activating your token',
+    signIn: 'Sign In',
   },
   hinglish: {
     badge: 'Premium Access Chahiye',
@@ -57,6 +61,7 @@ const translations: Record<Language, {
     howTo: 'Token Kaise Lein',
     reload: 'Token Mil Gaya',
     signInWarn: 'Token activate karne se pehle sign-in karein',
+    signIn: 'Sign In Karo',
   },
   hi: {
     badge: 'प्रीमियम एक्सेस आवश्यक',
@@ -73,6 +78,7 @@ const translations: Record<Language, {
     howTo: 'टोकन कैसे प्राप्त करें',
     reload: 'मेरे पास टोकन है',
     signInWarn: 'टोकन सक्रिय करने से पहले साइन-इन करें',
+    signIn: 'साइन इन करें',
   },
   bn: {
     badge: 'প্রিমিয়াম অ্যাক্সেস প্রয়োজন',
@@ -89,6 +95,7 @@ const translations: Record<Language, {
     howTo: 'টোকেন কিভাবে পাবেন',
     reload: 'আমার টোকেন আছে',
     signInWarn: 'টোকেন সক্রিয় করার আগে সাইন-ইন করুন',
+    signIn: 'সাইন ইন করুন',
   },
   ta: {
     badge: 'பிரீமியம் தேவை',
@@ -105,6 +112,7 @@ const translations: Record<Language, {
     howTo: 'டோக்கன் எப்படி பெறுவது',
     reload: 'டோக்கன் கிடைத்தது',
     signInWarn: 'டோக்கனை செயல்படுத்த முன் உள்நுழை',
+    signIn: 'உள்நுழை',
   },
   te: {
     badge: 'ప్రీమియం కావాలి',
@@ -121,6 +129,7 @@ const translations: Record<Language, {
     howTo: 'టోకెన్ ఎలా పొందాలి',
     reload: 'నాకు టోకెన్ ఉంది',
     signInWarn: 'టోకెన్ సక్రియం చేయడానికి ముందు సైన్-ఇన్ చేయండి',
+    signIn: 'సైన్ ఇన్ చేయండి',
   },
 };
 
@@ -137,7 +146,12 @@ export function TokenExpiredPopup() {
   const [lang, setLang] = useState<Language>('en');
   const [reloading, setReloading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const { user, isLoading: authLoading } = useAuth();
   const t = translations[lang];
+
+  // Signed-out visitors go to sign in and come straight back to this episode.
+  const goToSignIn = () => navigate(signInUrlFor(location.pathname + location.search));
 
   const handleReload = async () => {
     if (reloading) return;
@@ -145,8 +159,9 @@ export function TokenExpiredPopup() {
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
-        toast.error('Please sign in first');
+        toast.info('Sign in to use your token — we\'ll bring you right back to this episode.');
         setReloading(false);
+        goToSignIn();
         return;
       }
       const { data: usage } = await supabase
@@ -199,6 +214,9 @@ export function TokenExpiredPopup() {
         </div>
         <footer className="token-actions-v7">
           <Button asChild className="w-full"><a href="https://t.me/getunlocktoken" target="_blank" rel="noopener noreferrer"><Crown />{t.reactivate}<ExternalLink /></a></Button>
+          {!authLoading && !user && (
+            <Button variant="glass" className="w-full" onClick={goToSignIn}><LogIn />{t.signIn}</Button>
+          )}
           <Button variant="glass" className="w-full" onClick={handleReload} disabled={reloading} aria-busy={reloading}><RefreshCw className={reloading ? 'animate-spin' : ''} />{reloading ? 'Checking…' : t.reload}</Button>
           <div className="grid grid-cols-2 gap-2">
             <Button variant="ghost" asChild><a href="https://telegra.ph/How-to-Get-token-02-20" target="_blank" rel="noopener noreferrer"><BookOpen />{t.howTo}</a></Button>

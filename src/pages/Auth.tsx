@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { rememberReturnPath, safeReturnPath } from '@/lib/authReturn';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -25,6 +26,9 @@ export default function Auth() {
   const navigate = useNavigate();
   const { user, signIn, signUp } = useAuth();
   const { toast } = useToast();
+  // Page to return to after signing in (e.g. the locked episode the visitor came from).
+  const returnTo = useRef(safeReturnPath(new URLSearchParams(window.location.search).get('next'))).current;
+  const afterAuthPath = returnTo ?? '/';
   
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -45,7 +49,8 @@ export default function Auth() {
 
   useEffect(() => {
     if (user) {
-      navigate('/');
+      rememberReturnPath(null);
+      navigate(afterAuthPath, { replace: true });
     }
     const savedCount = getSavedAccountCount();
     setAccountLimitReached(savedCount >= MAX_ACCOUNTS_REGULAR);
@@ -109,7 +114,7 @@ export default function Auth() {
         title: 'Welcome back!',
         description: 'You have successfully signed in.',
       });
-      navigate('/');
+      navigate(afterAuthPath, { replace: true });
     }
   };
 
@@ -136,13 +141,15 @@ export default function Auth() {
         title: 'Account created',
         description: 'Welcome to AnimeSavi!',
       });
-      navigate('/');
+      navigate(afterAuthPath, { replace: true });
     }
   };
 
   const handleGoogleSignIn = async () => {
     setIsGoogleLoading(true);
     try {
+      // The provider returns to the homepage; remember where to go from there.
+      rememberReturnPath(returnTo);
       const result = await lovable.auth.signInWithOAuth('google', {
         redirect_uri: window.location.origin,
         extraParams: { prompt: 'select_account' },
@@ -170,6 +177,8 @@ export default function Auth() {
   const handleAppleSignIn = async () => {
     setIsAppleLoading(true);
     try {
+      // The provider returns to the homepage; remember where to go from there.
+      rememberReturnPath(returnTo);
       const result = await lovable.auth.signInWithOAuth('apple', {
         redirect_uri: window.location.origin,
       });

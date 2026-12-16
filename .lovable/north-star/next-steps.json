@@ -15,20 +15,13 @@
       "id": "sign-in-from-unlock-popup",
       "lane": "required",
       "title": "Let signed-out visitors sign in from the unlock popup",
-      "status": "open",
-      "why": "2655 of 5854 visits on episode pages tapped \"I've Got My Token\", and 101 of them ever opened the sign-in page.",
-      "problem": "Signed-out viewers can't unlock an episode from its unlock popup",
-      "cause": "Tapping \"I've Got My Token\" while signed out shows only a \"Please sign in first\" note with no way to sign in, so the episode stays locked.",
+      "status": "done",
+      "date": "2026-12-16",
       "kind": "change",
       "target": {
         "metric": "Total hours of episodes watched each day",
         "window_days": 14
-      },
-      "cta": "Add sign-in to unlock popup",
-      "change": "Send signed-out visitors to sign in, then back to the same episode, so their token can unlock it.",
-      "message": "On the episode page, the \"Unlock the Full Experience\" popup's \"I've Got My Token\" button only shows \"Please sign in first\" to signed-out visitors, with no way to sign in. 2655 of 5854 episode-page visits tapped it last week and only 101 reached the sign-in page. Please add a sign-in button to the popup and make \"I've Got My Token\" take signed-out visitors to sign in and then straight back to the same episode. This is step sign-in-from-unlock-popup in .lovable/north-star/next-steps.json.",
-      "journey_step": "Opened an episode",
-      "context": "Week of 9 to 16 Dec 2026: 5854 visits opened an episode page; 4002 of them tapped a control of the unlock popup (\"Unlock the Full Experience\"); 2655 tapped \"I've Got My Token\" (12783 taps in all); of those 2655, 101 opened the sign-in page and 67 opened a verify or unlock page. The popup's check needs a signed-in account; signed-out visitors get only a toast. The burst check found no automated visits among the 22978 visits of 9 to 16 Dec 2026, so none are left out."
+      }
     },
     {
       "id": "first-episode-before-token",
