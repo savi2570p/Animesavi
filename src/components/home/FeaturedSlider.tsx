@@ -3,50 +3,9 @@ import { useActiveOnScreen } from '@/hooks/usePerfTier';
 import { preloadImages } from '@/lib/imageOptimization';
 import { Link } from 'react-router-dom';
 import { Play, Info, Eye } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { loadHeroLineup, type FeaturedAnimeItem } from '@/lib/heroLineup';
 import { Skeleton } from '@/components/ui/skeleton';
-import { getViewCount, formatViews } from '@/lib/viewCount';
-
-interface FeaturedAnimeItem {
-  id: string;
-  title: string;
-  description: string | null;
-  thumbnail: string | null;
-  banner: string | null;
-  genres: string[];
-  views: number;
-  status: string | null;
-  type: string | null;
-  year: number | null;
-}
-
-const HERO_LINEUP = [
-  'Hanaori-san Still Wants to Fight in the Next Life',
-  'Smoking Behind the Supermarket with You',
-  'Chainsmoker cat',
-  'Yowayowa Sensei',
-  'The Rising of the Shield Hero',
-  'Clevatess',
-  'Re: Zero – Starting Life in Another World',
-  "Tamon's B-side",
-  'Sparks of tomorrow',
-  'Trapped in a Dating Sim: The World of Otome Games Is Tough for Mobs',
-];
-
-const ANIME_FIELDS = 'id, title, description, cover_image, banner_image, genres, view_count, status, type, release_year';
-
-const toItem = (anime: any, overrides: { title?: string | null; cover?: string | null; banner?: string | null } = {}): FeaturedAnimeItem => ({
-  id: anime.id,
-  title: overrides.title || anime.title,
-  description: anime.description,
-  thumbnail: overrides.cover || anime.cover_image,
-  banner: overrides.banner || anime.banner_image,
-  genres: anime.genres || [],
-  views: getViewCount(anime.title, anime.view_count),
-  status: anime.status,
-  type: anime.type,
-  year: anime.release_year,
-});
+import { formatViews } from '@/lib/viewCount';
 
 /**
  * Full-bleed homepage hero (Re:ANIME-style). Data comes from the
@@ -60,59 +19,16 @@ export const FeaturedSlider = memo(function FeaturedSlider() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchFeaturedAnime = async () => {
-      try {
-        const { data: lineup } = await supabase
-          .from('featured_hero_lineup')
-          .select(`position, custom_title, custom_cover_url, custom_banner_url, is_active, anime:anime_id ( ${ANIME_FIELDS} )`)
-          .eq('is_active', true)
-          .order('position', { ascending: true });
-
-        const fromLineup = (lineup || [])
-          .filter((row: any) => row.anime)
-          .map((row: any) => toItem(row.anime, { title: row.custom_title, cover: row.custom_cover_url, banner: row.custom_banner_url }));
-        if (fromLineup.length > 0) {
-          setFeaturedAnime(fromLineup);
-          preloadImages(fromLineup.slice(0, 3).map(a => a.banner || a.thumbnail));
-          return;
-        }
-
-        const { data, error } = await supabase
-          .from('anime')
-          .select(ANIME_FIELDS)
-          .order('view_count', { ascending: false })
-          .limit(60);
-        if (error) throw error;
-        if (!data?.length) return;
-
-        const norm = (s: string) => s?.toLowerCase().replace(/[\s.]+/g, '') || '';
-        const byTitle = (t: string) =>
-          data.find(a => a.title?.toLowerCase() === t.toLowerCase()) ||
-          data.find(a => a.title?.toLowerCase().includes(t.toLowerCase())) ||
-          data.find(a => norm(a.title) === norm(t)) ||
-          data.find(a => norm(a.title).includes(norm(t)));
-
-        const matched: typeof data = [];
-        const seen = new Set<string>();
-        for (const t of HERO_LINEUP) {
-          const f = byTitle(t);
-          if (f && !seen.has(f.id)) { matched.push(f); seen.add(f.id); }
-        }
-        const ranked = [...data].sort((a, b) => getViewCount(b.title, b.view_count) - getViewCount(a.title, a.view_count));
-        for (const a of ranked) {
-          if (matched.length >= 10) break;
-          if (!seen.has(a.id)) { matched.push(a); seen.add(a.id); }
-        }
-        const items = matched.slice(0, 10).map(a => toItem(a));
+    let cancelled = false;
+    loadHeroLineup()
+      .then(items => {
+        if (cancelled) return;
         setFeaturedAnime(items);
         preloadImages(items.slice(0, 3).map(a => a.banner || a.thumbnail));
-      } catch (error) {
-        console.error('Error fetching featured anime:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchFeaturedAnime();
+      })
+      .catch(error => console.error('Error fetching featured anime:', error))
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
   }, []);
 
   const goTo = useCallback((nextIdx: number) => {

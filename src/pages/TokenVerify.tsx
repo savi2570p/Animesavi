@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
+import { warmHomepageHero } from '@/lib/heroLineup';
 import { Shield, CheckCircle, XCircle, Clock, Zap, Download, Globe, Users, Smartphone, Play, Star } from 'lucide-react';
 
 export default function TokenVerify() {
@@ -13,6 +14,10 @@ export default function TokenVerify() {
 
   useEffect(() => {
     window.history.replaceState(null, '', '/secure-verify');
+    // This screen ends on the homepage (or Welcome for first-time visitors), so
+    // fetch what that page needs while the token is being checked.
+    if (localStorage.getItem('has_visited_home')) warmHomepageHero();
+    else void import('@/pages/Welcome').catch(() => {});
     const token = searchParams.get('token');
     if (!token) {
       setStatus('error');
