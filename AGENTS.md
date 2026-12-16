@@ -54,4 +54,3 @@
 - Schedule sch2 UI is presentation-only over existing timezone/rollover math.
 - Winter: html.winter-mode tokens; snow page allowlist; caps keep overflow/position.
 - /chat-history: RequireAdmin, URL-paged.
-- PIN reads: DB checks x-pin-session header. Push secret: push_runtime row only.

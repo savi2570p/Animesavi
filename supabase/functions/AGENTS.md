@@ -1,0 +1,3 @@
+- The new-episode push secret lives only in the private push_runtime row; never hardcode webhook secrets in migrations or code.
+- Push endpoints must pass isAllowedPushEndpoint (_shared/pushEndpoint.ts) before sending.
+- PIN-protected reads are enforced in the database through the x-pin-session request header; UI gates alone are not access control.
