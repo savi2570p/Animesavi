@@ -91,7 +91,7 @@ export function PWAInstallPrompt() {
             Tap <Share aria-label="Share" /> then <Plus aria-hidden /> Add to Home Screen
           </p>
         ) : (
-          <p className="install-bar-v9-hint">Quick home-screen access</p>
+          <p className="install-bar-v9-hint">One-tap access</p>
         )}
       </div>
       {!isIOS && (
