@@ -1,0 +1,2 @@
+ALTER TABLE public.seasons ADD COLUMN is_sub_only boolean NOT NULL DEFAULT false;
+COMMENT ON COLUMN public.seasons.is_sub_only IS 'Season-specific SUB-only server override; false preserves existing anime and episode server rules.';

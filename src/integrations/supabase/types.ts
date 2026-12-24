@@ -1290,6 +1290,7 @@ export type Database = {
           content_revision: number
           created_at: string
           id: string
+          is_sub_only: boolean
           is_upcoming: boolean
           release_date: string | null
           season_number: number
@@ -1301,6 +1302,7 @@ export type Database = {
           content_revision?: number
           created_at?: string
           id?: string
+          is_sub_only?: boolean
           is_upcoming?: boolean
           release_date?: string | null
           season_number: number
@@ -1311,6 +1313,7 @@ export type Database = {
           content_revision?: number
           created_at?: string
           id?: string
+          is_sub_only?: boolean
           is_upcoming?: boolean
           release_date?: string | null
           season_number?: number

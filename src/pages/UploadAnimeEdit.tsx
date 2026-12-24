@@ -48,6 +48,7 @@ interface Season {
   anime_id: string;
   release_date: string | null;
   is_upcoming?: boolean;
+  is_sub_only?: boolean;
 }
 
 interface Episode {
@@ -71,6 +72,7 @@ export default function UploadAnimeEdit() {
   const [seasons, setSeasons] = useState<Season[]>([]);
   const [episodes, setEpisodes] = useState<Episode[]>([]);
   const [selectedSeason, setSelectedSeason] = useState<string | null>(null);
+  const [savingSubSeasons, setSavingSubSeasons] = useState<Set<string>>(new Set());
   const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('seasons');
 
@@ -308,6 +310,26 @@ export default function UploadAnimeEdit() {
       ));
     }
   };
+  const handleToggleSeasonSub = async (seasonId: string, subOnly: boolean) => {
+    setSavingSubSeasons(previous => new Set(previous).add(seasonId));
+    try {
+      const { data, error } = await supabase.from('seasons')
+        .update({ is_sub_only: subOnly }).eq('id', seasonId).select('id, is_sub_only').single();
+      if (error) throw error;
+      setSeasons(previous => previous.map(season => season.id === data.id
+        ? { ...season, is_sub_only: data.is_sub_only } : season));
+      toast.success(subOnly ? 'This season now shows only SUB servers' : 'Season streaming servers restored');
+    } catch {
+      toast.error('Could not update season SUB setting');
+    } finally {
+      setSavingSubSeasons(previous => {
+        const next = new Set(previous);
+        next.delete(seasonId);
+        return next;
+      });
+    }
+  };
+
   const handleDeleteSeason = async (seasonId: string) => {
     if (!confirm('Delete this season and all its episodes?')) return;
 
@@ -913,6 +935,19 @@ export default function UploadAnimeEdit() {
                               />
                             </PopoverContent>
                           </Popover>
+                        </div>
+                        <div className="studio-v12-schedule flex items-center justify-between gap-2 py-2">
+                          <div className="min-w-0">
+                            <Label htmlFor={`sub-${season.id}`} className="text-xs cursor-pointer">SUB</Label>
+                            <p className="text-xs text-muted-foreground">Only XCZ for this season. DUB servers stay hidden.</p>
+                          </div>
+                          <Switch
+                            id={`sub-${season.id}`}
+                            aria-label={`SUB for Season ${season.season_number}`}
+                            checked={!!season.is_sub_only}
+                            disabled={savingSubSeasons.has(season.id)}
+                            onCheckedChange={checked => handleToggleSeasonSub(season.id, checked)}
+                          />
                         </div>
                         <div className="studio-v12-schedule flex items-center justify-between gap-2 py-2">
                           <Label htmlFor={`upcoming-${season.id}`} className="flex items-center gap-1.5 text-xs cursor-pointer">

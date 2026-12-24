@@ -27,7 +27,8 @@ export function getAlternateAudioUpload(isSubOnly: boolean) {
  * Which server groups an episode offers. SUB-only titles get only the SUB server;
  * DUB titles get the SUB server only on episodes that have a SUB video added.
  */
-export function getServerGroups(isSubOnly: boolean, hasSubEpisode: boolean, hasDubEpisode = false): { dub: ServerType[]; sub: ServerType[] } {
+export function getServerGroups(isSubOnly: boolean, hasSubEpisode: boolean, hasDubEpisode = false, seasonSubOnly = false): { dub: ServerType[]; sub: ServerType[] } {
+  if (seasonSubOnly) return { dub: [], sub: SUB_SERVERS };
   if (isSubOnly) return { dub: hasDubEpisode ? DUB_SERVERS : [], sub: SUB_SERVERS };
   return { dub: DUB_SERVERS, sub: hasSubEpisode ? SUB_SERVERS : [] };
 }

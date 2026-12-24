@@ -93,6 +93,7 @@ interface Season {
   season_number: number;
   title: string | null;
   episode_count?: number;
+  is_sub_only?: boolean;
 }
 
 interface Anime {
@@ -244,7 +245,9 @@ export default function Watch() {
   
 
   // Device-optimized video URL for iOS compatibility
-  const selectedVideoUrl = getServerVideoUrl(activeServer, episode?.video_url, episode?.sub_video_url, episode?.dub_video_url, !!anime?.is_sub_only);
+  const seasonSubOnly = !!currentSeason?.is_sub_only;
+  const contentSubOnly = seasonSubOnly || !!anime?.is_sub_only;
+  const selectedVideoUrl = getServerVideoUrl(activeServer, episode?.video_url, episode?.sub_video_url, episode?.dub_video_url, contentSubOnly);
   const deviceOptimizedVideo = useDeviceOptimizedVideo(episodeId, selectedVideoUrl);
 
   // FAST CDN: preconnect + dns-prefetch to the streaming origin as soon as we know
@@ -367,12 +370,12 @@ export default function Watch() {
     const isEmbedOnlyEpisode = !hasDirectVideo && externalIsEmbed;
     const isFileOnlyEpisode = hasDirectVideo;
 
-    if (anime?.is_sub_only && !episodeHasDub(episode) && server !== 'SUB' && server !== 'EMBED') {
+    if ((seasonSubOnly || (anime?.is_sub_only && !episodeHasDub(episode))) && server !== 'SUB' && server !== 'EMBED') {
       setServerBlockMessage('This episode is SUB only. Please use the XCZ server.');
       return;
     }
 
-    if (server === 'SUB' && !anime?.is_sub_only && !episodeHasSub(episode)) {
+    if (server === 'SUB' && !contentSubOnly && !episodeHasSub(episode)) {
       setServerBlockMessage('SUB is not available for this episode yet. Please use a DUB server.');
       return;
     }
@@ -417,7 +420,7 @@ export default function Watch() {
         window.clearInterval(kick);
       }
     }, 250);
-  }, [handleServerSwitch, episode, episodeId, anime?.is_sub_only]);
+  }, [handleServerSwitch, episode, episodeId, anime?.is_sub_only, seasonSubOnly, contentSubOnly]);
 
   // (Removed) Previously showed a one-time "Embed server under development" toast on
   // episode entry. Disabled per UX request — users can still switch servers freely.
@@ -449,7 +452,7 @@ export default function Watch() {
   useEffect(() => {
     if (!anime || !episode) return;
     const embedOnly = !episode.video_url && isEmbedLikeUrl(episode.external_url);
-    if (anime.is_sub_only && !episodeHasDub(episode)) {
+    if (seasonSubOnly || (anime.is_sub_only && !episodeHasDub(episode))) {
       if (!embedOnly && activeServer !== 'SUB') {
         autoSubAnimeRef.current = anime.id;
         handleServerSwitch('SUB');
@@ -459,7 +462,7 @@ export default function Watch() {
       autoSubAnimeRef.current = null;
       handleServerSwitch(getDefaultServer());
     }
-  }, [anime, episode, activeServer, handleServerSwitch]);
+  }, [anime, episode, activeServer, handleServerSwitch, seasonSubOnly]);
 
   const prevEpisodeIdRef = useRef<string | undefined>(undefined);
 
@@ -1183,9 +1186,9 @@ export default function Watch() {
 
   // On a DUB title the SUB server lists (and steps through) only episodes that have a SUB video.
   const serverEpisodes = useMemo(() => {
-    const list = filterEpisodesForServer(allEpisodes, activeServer, !!anime?.is_sub_only);
+    const list = filterEpisodesForServer(allEpisodes, activeServer, contentSubOnly);
     return list.some((ep) => ep.id === episodeId) ? list : allEpisodes;
-  }, [allEpisodes, activeServer, anime?.is_sub_only, episodeId]);
+  }, [allEpisodes, activeServer, contentSubOnly, episodeId]);
   const getCurrentEpisodeIndex = () => serverEpisodes.findIndex((ep) => ep.id === episodeId);
 
   const prevEpisode = serverEpisodes[getCurrentEpisodeIndex() - 1];
@@ -1441,7 +1444,7 @@ export default function Watch() {
               </div>
               {(() => {
                 const embedOnly = !episode.video_url && isEmbedLikeUrl(episode.external_url);
-                const groups = getServerGroups(!!anime?.is_sub_only, episodeHasSub(episode), episodeHasDub(episode));
+                const groups = getServerGroups(!!anime?.is_sub_only, episodeHasSub(episode), episodeHasDub(episode), seasonSubOnly);
                 const rows: { key: string; label: string; Icon: typeof Mic; servers: typeof availableServers }[] = embedOnly
                   ? [{ key: 'embed', label: 'EMBED', Icon: Server, servers: ['EMBED'] }]
                   : [

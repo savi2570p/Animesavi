@@ -4,6 +4,21 @@ import { getServerGroups, getPlaybackEngine, getDefaultServer, getServerVideoUrl
 const names = (ids: string[]) => ids.map(id => SERVER_CONFIGS[id as keyof typeof SERVER_CONFIGS].name);
 
 describe('player server groups', () => {
+  it('season SUB toggle hides DUB even when both audio files exist', () => {
+    expect(getServerGroups(false, true, true, true)).toEqual({ dub: [], sub: ['SUB'] });
+    expect(getServerGroups(true, false, true, true)).toEqual({ dub: [], sub: ['SUB'] });
+  });
+  it('season SUB toggle supports original season videos without alternate SUB files', () => {
+    expect(getServerGroups(false, false, false, true)).toEqual({ dub: [], sub: ['SUB'] });
+    expect(getServerVideoUrl('SUB', 'original.mp4', null, null, true)).toBe('original.mp4');
+    const episodes = [{ id: '1', sub_video_url: null }, { id: '2', sub_video_url: null }];
+    expect(filterEpisodesForServer(episodes, 'SUB', true)).toEqual(episodes);
+  });
+  it('disabling the season override restores existing anime and episode server choices', () => {
+    expect(getServerGroups(false, true, true, false)).toEqual({ dub: ['PLAY', 'XPLUS'], sub: ['SUB'] });
+    expect(getServerGroups(true, false, true, false)).toEqual({ dub: ['PLAY', 'XPLUS'], sub: ['SUB'] });
+    expect(getServerGroups(false, false, false, false)).toEqual({ dub: ['PLAY', 'XPLUS'], sub: [] });
+  });
   it('DUB episode with a SUB video gets H.Savi and LMX under DUB, and XCZ under SUB', () => {
     const g = getServerGroups(false, true);
     expect(names(g.dub)).toEqual(['H.Savi', 'LMX']);

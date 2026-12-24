@@ -1,3 +1,7 @@
+## Dec 24 season SUB toggle
+- [x] Add persistent per-season SUB toggle to upload season controls
+- [x] Enforce SUB-only servers for enabled seasons; 23 regression tests and desktop/phone browser checks passed (isolated save/read fixture; real catalogue rows not modified)
+
 ## Dec 8 KinoraAnime API connection
 - [x] Confirm keyless catalogue reads and identify rejected pairing requests
 - [x] Correct setup prompt to allow import and polling without optional webhook pairing; preserve ownership verification
