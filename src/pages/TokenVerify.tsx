@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { warmHomepageHero } from '@/lib/heroLineup';
+import { signInUrlFor } from '@/lib/authReturn';
 import { Shield, CheckCircle, XCircle, Clock, Zap, Download, Globe, Users, Smartphone, Play, Star } from 'lucide-react';
 
 export default function TokenVerify() {
@@ -11,6 +12,7 @@ export default function TokenVerify() {
   const [errorMsg, setErrorMsg] = useState('');
   const [durationHours, setDurationHours] = useState<number | null>(null);
   const [expiresAt, setExpiresAt] = useState<number | null>(null);
+  const [requiresSignIn, setRequiresSignIn] = useState(false);
 
   useEffect(() => {
     window.history.replaceState(null, '', '/secure-verify');
@@ -34,8 +36,10 @@ export default function TokenVerify() {
       });
 
       if (error || !data) {
+        const response = error?.context instanceof Response ? await error.context.json().catch(() => null) : data;
         setStatus('error');
-        setErrorMsg('Invalid or expired token. Please request a new one.');
+        setRequiresSignIn(response?.requires_sign_in === true);
+        setErrorMsg(response?.error || 'Invalid or expired token. Please request a new one.');
         return;
       }
 
@@ -177,6 +181,10 @@ export default function TokenVerify() {
           <div className="animate-fade-in space-y-4">
             <h2 className="text-xl font-bold text-destructive">Verification Failed</h2>
             <p className="text-muted-foreground text-sm">{errorMsg}</p>
+            {requiresSignIn && <button
+              onClick={() => navigate(signInUrlFor(`/verify?token=${encodeURIComponent(searchParams.get('token') || '')}`))}
+              className="px-6 py-2.5 rounded-xl text-sm font-semibold bg-primary text-primary-foreground"
+            >Sign In to Redeem</button>}
             
             <div className="space-y-2 pt-2 text-left">
               <p className="text-xs text-muted-foreground font-medium">Common reasons:</p>

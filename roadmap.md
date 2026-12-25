@@ -1,3 +1,7 @@
+## Dec 25 monthly token
+- [x] Add admin 30-day token option with server-enforced once-per-account redemption; create monthly token
+- [x] Verify both sign-in return paths, 720-hour access, retry/cleanup non-renewal and expired-use rejection with a temporary token; 5 tests pass. Separate second-account redemption not exercised; per-account composite key enforces isolation.
+
 ## Dec 24 season SUB toggle
 - [x] Add persistent per-season SUB toggle to upload season controls
 - [x] Enforce SUB-only servers for enabled seasons; 23 regression tests and desktop/phone browser checks passed (isolated save/read fixture; real catalogue rows not modified)

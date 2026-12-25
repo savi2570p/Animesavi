@@ -14,6 +14,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_token_redemptions: {
+        Row: {
+          created_at: string
+          expires_at: number
+          token_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at: number
+          token_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: number
+          token_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       admin_token_grants: {
         Row: {
           acknowledged: boolean
@@ -1898,6 +1920,7 @@ export type Database = {
           duration_hours: number
           id: string
           is_active: boolean
+          once_per_account: boolean
           token: string
         }
         ComputedFields: never
@@ -1907,6 +1930,7 @@ export type Database = {
           duration_hours?: number
           id?: string
           is_active?: boolean
+          once_per_account?: boolean
           token?: string
         }
         Update: {
@@ -1915,6 +1939,7 @@ export type Database = {
           duration_hours?: number
           id?: string
           is_active?: boolean
+          once_per_account?: boolean
           token?: string
         }
         Relationships: []

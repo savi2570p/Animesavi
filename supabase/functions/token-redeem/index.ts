@@ -75,6 +75,8 @@ Deno.serve(async (req) => {
       _user_id: userId,
       _user_agent: userAgent,
     });
+    if (error?.code === 'PT401') return json({ error: 'Sign in to redeem this one-month token.', requires_sign_in: true }, 401);
+    if (error?.code === 'PT409') return json({ error: 'You have already used this one-month token on this account.' }, 409);
     if (error) return json({ error: 'Verification failed. Please try again.' }, 500);
     const redeemed = Array.isArray(data) ? data[0] : null;
     if (!redeemed) return json({ error: 'Invalid or disabled unlock link.' }, 404);

@@ -75,6 +75,7 @@ serve(async (req) => {
       ["push_subscriptions", "user_id"],
       ["sent_push_log", "user_id"],
       ["token_usage", "user_id"],
+      ["account_token_redemptions", "user_id"],
       ["admin_token_grants", "user_id"],
       ["admin_token_grants", "granted_by"],
       ["uploader_applications", "user_id"],

@@ -14,6 +14,7 @@ interface Token {
   duration_hours: number;
   is_active: boolean;
   created_at: string;
+  once_per_account: boolean;
 }
 
 export function TokenManager() {
@@ -43,6 +44,7 @@ export function TokenManager() {
 
     const { error } = await supabase.from('unlock_tokens').insert({
       duration_hours: parseInt(duration),
+      once_per_account: duration === '720',
       created_by: userData.user?.id,
     });
 
@@ -114,6 +116,7 @@ export function TokenManager() {
                   <SelectItem value="12">12 Hours</SelectItem>
                   <SelectItem value="24">24 Hours</SelectItem>
                   <SelectItem value="30">30 Hours</SelectItem>
+                  <SelectItem value="720">1 Month · once per account</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -122,6 +125,7 @@ export function TokenManager() {
               Generate Token
             </Button>
           </div>
+          {duration === '720' && <p className="mt-3 text-sm text-muted-foreground">30 days from first redemption. Sign-in required. Each account can use this token once; reopening never extends access.</p>}
         </CardContent>
       </Card>
 
@@ -153,6 +157,7 @@ export function TokenManager() {
                         <Clock className="h-3 w-3 mr-1" />
                         {formatDuration(token.duration_hours)}
                       </Badge>
+                      {token.once_per_account && <Badge variant="outline" className="text-xs">Once per account</Badge>}
                     </div>
                     <p className="text-xs text-muted-foreground font-mono truncate">{token.token}</p>
                     <p className="text-xs text-muted-foreground mt-1">

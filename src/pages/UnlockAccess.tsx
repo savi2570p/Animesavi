@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
+import { signInUrlFor } from '@/lib/authReturn';
 import { CheckCircle, XCircle, Shield, Lock, Clock, Zap, Info } from 'lucide-react';
 
 export default function UnlockAccess() {
@@ -9,6 +10,7 @@ export default function UnlockAccess() {
   const [status, setStatus] = useState<'verifying' | 'success' | 'error'>('verifying');
   const [errorMsg, setErrorMsg] = useState('');
   const [durationHours, setDurationHours] = useState(24);
+  const [requiresSignIn, setRequiresSignIn] = useState(false);
 
   useEffect(() => {
     window.history.replaceState(null, '', '/unlock/verifying');
@@ -27,8 +29,10 @@ export default function UnlockAccess() {
       });
 
       if (error || !data) {
+        const response = error?.context instanceof Response ? await error.context.json().catch(() => null) : data;
         setStatus('error');
-        setErrorMsg('Invalid or disabled unlock link.');
+        setRequiresSignIn(response?.requires_sign_in === true);
+        setErrorMsg(response?.error || 'Invalid or disabled unlock link.');
         return;
       }
 
@@ -109,6 +113,10 @@ export default function UnlockAccess() {
             </div>
             <h2 className="text-2xl font-bold text-red-400">Verification Failed</h2>
             <p className="text-white/50 text-sm">{errorMsg}</p>
+            {requiresSignIn && <button
+              onClick={() => navigate(signInUrlFor(`/unlock/${encodeURIComponent(token || '')}`))}
+              className="px-6 py-2.5 rounded-xl text-sm font-semibold bg-primary text-primary-foreground"
+            >Sign In to Redeem</button>}
 
             <div className="rounded-xl p-4 space-y-2" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
               <InfoRow icon={<Info className="w-4 h-4 text-yellow-400" />} text="The link may have expired or been used" />
